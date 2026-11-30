@@ -45,19 +45,7 @@ jobs:
       - name: Test
         run: flutter test
 
-      - name: Decode release keystore (if configured)
-        env:
-          KEYSTORE_B64: ${{ secrets.TC_KEYSTORE_BASE64 }}
-        if: ${{ env.KEYSTORE_B64 != '' }}
-        run: |
-          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          echo "TC_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-
-      - name: Build APK
-        env:
-          TC_KEYSTORE_PASSWORD: ${{ secrets.TC_KEYSTORE_PASSWORD }}
-          TC_KEY_ALIAS: ${{ secrets.TC_KEY_ALIAS }}
-          TC_KEY_PASSWORD: ${{ secrets.TC_KEY_PASSWORD }}
+      - name: Build preview APK
         run: flutter build apk --release
 
       - name: Upload APK

@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -11,8 +12,7 @@ plugins {
 // (1) android/key.properties (local builds, git-ignored) or
 // (2) environment variables set by CI from repository secrets:
 //     TC_KEYSTORE_PATH, TC_KEYSTORE_PASSWORD, TC_KEY_ALIAS, TC_KEY_PASSWORD.
-// Without either, release builds fall back to the debug key so they still
-// build. Such APKs are for testing only and cannot update the Play Store app.
+// Preview APKs use the debug key. Play builds require an upload key.
 val keyProperties = Properties().apply {
     val file = rootProject.file("key.properties")
     if (file.exists()) FileInputStream(file).use { load(it) }
@@ -21,12 +21,34 @@ val keyProperties = Properties().apply {
 fun signingValue(property: String, env: String): String? =
     (keyProperties.getProperty(property) ?: System.getenv(env))?.takeIf { it.isNotBlank() }
 
+val playRelease = System.getenv("TC_PLAY_RELEASE") == "true"
 val releaseStoreFile = signingValue("storeFile", "TC_KEYSTORE_PATH")
-val hasReleaseKey = releaseStoreFile != null && file(releaseStoreFile).exists()
+val hasReleaseKey = releaseStoreFile != null && file(releaseStoreFile).isFile
+val admobAppId = System.getenv("TC_ADMOB_APP_ID")
+val dartDefines = providers.gradleProperty("dart-defines").orNull.orEmpty()
+    .split(',')
+    .filter { it.isNotEmpty() }
+    .map { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
+val playDartBuild = "TC_PLAY_BUILD=true" in dartDefines
+
+require(playRelease == playDartBuild) {
+    "Set TC_PLAY_RELEASE=true and --dart-define=TC_PLAY_BUILD=true together for a Play build."
+}
+
+if (playRelease) {
+    require(
+        hasReleaseKey &&
+            signingValue("storePassword", "TC_KEYSTORE_PASSWORD") != null &&
+            signingValue("keyAlias", "TC_KEY_ALIAS") != null &&
+            signingValue("keyPassword", "TC_KEY_PASSWORD") != null
+    ) {
+        "A Play release requires the registered upload keystore and its signing credentials."
+    }
+}
 
 android {
     namespace = "in.theyyamcalendar.app"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = maxOf(36, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -37,17 +59,22 @@ android {
     }
 
     defaultConfig {
-        // TODO: set this to the package name of the existing Play Store app
-        // so this build updates it instead of being a separate app.
-        applicationId = "in.theyyamcalendar.app"
+        applicationId = if (playRelease) {
+            "appinventor.ai_theyyamwiki.theyyam_calendar"
+        } else {
+            "in.theyyamcalendar.app"
+        }
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = maxOf(36, flutter.targetSdkVersion)
+        manifestPlaceholders["admobAppId"] =
+            if (playRelease && !admobAppId.isNullOrBlank()) admobAppId
+            else "ca-app-pub-3940256099942544~3347511713"
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
     signingConfigs {
-        if (hasReleaseKey) {
+        if (playRelease) {
             create("release") {
                 storeFile = file(releaseStoreFile!!)
                 storePassword = signingValue("storePassword", "TC_KEYSTORE_PASSWORD")
@@ -63,7 +90,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (hasReleaseKey) {
+            signingConfig = if (playRelease) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")

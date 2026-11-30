@@ -6,6 +6,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../photos.dart';
 import '../services/actions.dart';
+import '../services/ads.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
@@ -46,6 +47,22 @@ class SettingsScreen extends StatelessWidget {
                       SnackBar(content: Text(app.sync == SyncState.offline ? s.offline : s.updated)));
                 }
               }),
+              _Link(
+                icon: Icons.policy_outlined,
+                label: s.privacyPolicy,
+                onTap: () => openUrl('$siteBase/privacy-policy.html'),
+              ),
+              ValueListenableBuilder<bool>(
+                valueListenable: CalendarAds.privacyOptionsRequired,
+                builder: (context, isRequired, _) {
+                  if (!isRequired) return const SizedBox.shrink();
+                  return _Link(
+                    icon: Icons.privacy_tip_outlined,
+                    label: s.privacyOptions,
+                    onTap: CalendarAds.showPrivacyOptions,
+                  );
+                },
+              ),
               _Link(icon: Icons.public_rounded, label: s.website, onTap: () => openUrl(siteBase)),
               _Link(
                 icon: Icons.groups_rounded,
