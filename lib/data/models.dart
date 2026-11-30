@@ -1,0 +1,143 @@
+import 'schedule.dart';
+
+enum Lang { en, ml, hi }
+
+extension LangX on Lang {
+  String get code => name;
+  String get nativeName => switch (this) {
+        Lang.en => 'English',
+        Lang.ml => 'മലയാളം',
+        Lang.hi => 'हिन्दी',
+      };
+  String get englishName => switch (this) {
+        Lang.en => 'English',
+        Lang.ml => 'Malayalam',
+        Lang.hi => 'Hindi',
+      };
+}
+
+/// A text value in the three languages the website supports.
+/// Malayalam is the source; English and Hindi fall back sensibly.
+class L3 {
+  final String ml;
+  final String en;
+  final String hi;
+  const L3({this.ml = '', this.en = '', this.hi = ''});
+
+  static const empty = L3();
+
+  bool get isEmpty => ml.isEmpty && en.isEmpty && hi.isEmpty;
+  bool get isNotEmpty => !isEmpty;
+
+  String of(Lang l) {
+    switch (l) {
+      case Lang.ml:
+        return ml.isNotEmpty ? ml : en;
+      case Lang.hi:
+        return hi.isNotEmpty ? hi : (en.isNotEmpty ? en : ml);
+      case Lang.en:
+        return en.isNotEmpty ? en : ml;
+    }
+  }
+
+  String get all => '$ml $en $hi';
+}
+
+String normKey(String s) =>
+    s.toLowerCase().replaceAll(RegExp(r'[\s​-‍ ]+'), '');
+
+/// Splits a theyyam_list cell the way the website does: on commas and "/".
+List<String> splitTheyyams(String raw) => raw
+    .split(RegExp(r',\s*|\s*/\s*'))
+    .map((s) => s.trim())
+    .where((s) => s.isNotEmpty)
+    .toList();
+
+class TheyyamRef {
+  final String key;
+  final L3 name;
+  const TheyyamRef(this.key, this.name);
+}
+
+class Festival {
+  final String id;
+  final String kavuId;
+  final L3 kavuName;
+  final L3 place;
+  final L3 district;
+  final DateTime start;
+  final DateTime end;
+  final L3 kollavarsham;
+  final List<TheyyamRef> theyyams;
+  final L3 description;
+  final L3 notice; // thirumuttam
+  final L3 announcement; // scroll_box
+  final String mapLink;
+  final String contact;
+  final L3 image;
+
+  Festival({
+    required this.id,
+    required this.kavuId,
+    required this.kavuName,
+    required this.place,
+    required this.district,
+    required this.start,
+    required this.end,
+    required this.kollavarsham,
+    required this.theyyams,
+    required this.description,
+    required this.notice,
+    required this.announcement,
+    required this.mapLink,
+    required this.contact,
+    required this.image,
+  });
+
+  int get days => end.difference(start).inDays + 1;
+
+  bool isOn(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    return !d.isBefore(start) && !d.isAfter(end);
+  }
+
+  final Map<Lang, Schedule?> _sched = {};
+  Schedule? schedule(Lang l) =>
+      _sched.putIfAbsent(l, () => parseSchedule(description.of(l)));
+
+  late final String searchText = normKey([
+    kavuName.all,
+    place.all,
+    district.all,
+    ...theyyams.map((t) => t.name.all),
+  ].join(' '));
+
+  /// Stable small number used to vary generated artwork per kavu.
+  int get seed => kavuId.codeUnits.fold(7, (a, c) => (a * 31 + c) & 0x7fffffff);
+}
+
+class Theyyam {
+  final String key;
+  final L3 name;
+  final List<Festival> festivals;
+  Theyyam(this.key, this.name, this.festivals);
+
+  int get seed => key.codeUnits.fold(11, (a, c) => (a * 31 + c) & 0x7fffffff);
+}
+
+class YearDay {
+  final DateTime date;
+  final String kollaYear;
+  final L3 kollaMonth;
+  final String kollaDate;
+  final L3 nakshatram;
+  final L3 thithi;
+  const YearDay({
+    required this.date,
+    required this.kollaYear,
+    required this.kollaMonth,
+    required this.kollaDate,
+    required this.nakshatram,
+    required this.thithi,
+  });
+}
