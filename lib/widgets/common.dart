@@ -129,7 +129,7 @@ class StageArt extends StatelessWidget {
         ),
         Align(
           alignment: faceAlign,
-          child: TheyyamFace(size: faceSize, palette: TheyyamPalette.forSeed(seed), animate: animate),
+          child: TheyyamFace(size: faceSize, palette: TheyyamPalette.forSeed(seed), play: animate),
         ),
       ]),
     );
@@ -173,7 +173,7 @@ class TheyyamAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final art = Container(
       color: TC.maroon,
-      child: Center(child: TheyyamFace(size: size * 1.15, palette: TheyyamPalette.forSeed(seed), animate: false, glow: false)),
+      child: Center(child: TheyyamFace(size: size * 1.15, palette: TheyyamPalette.forSeed(seed), play: false, glow: false)),
     );
     return ClipRRect(
       borderRadius: BorderRadius.circular(size * 0.28),

@@ -32,13 +32,13 @@ class TheyyamPalette {
 class TheyyamFace extends StatefulWidget {
   final double size;
   final TheyyamPalette palette;
-  final bool animate;
+  final bool play;
   final bool glow;
   const TheyyamFace({
     super.key,
     this.size = 220,
     this.palette = TheyyamPalette.vermilion,
-    this.animate = true,
+    this.play = true,
     this.glow = true,
   });
 
@@ -53,14 +53,14 @@ class _TheyyamFaceState extends State<TheyyamFace> with SingleTickerProviderStat
   @override
   void initState() {
     super.initState();
-    if (widget.animate) _c.repeat();
+    if (widget.play) _c.repeat();
   }
 
   @override
   void didUpdateWidget(covariant TheyyamFace old) {
     super.didUpdateWidget(old);
-    if (widget.animate && !_c.isAnimating) _c.repeat();
-    if (!widget.animate && _c.isAnimating) _c.stop();
+    if (widget.play && !_c.isAnimating) _c.repeat();
+    if (!widget.play && _c.isAnimating) _c.stop();
   }
 
   @override
