@@ -11,6 +11,10 @@ on:
         description: sheets or build
         required: true
         default: sheets
+      start:
+        description: first candidate index for sheets
+        required: false
+        default: '0'
 
 permissions:
   contents: write
@@ -29,6 +33,8 @@ jobs:
           pip install pillow
           if [ "${{ inputs.mode }}" = "build" ]; then pip install "rembg[cpu]"; fi
       - name: Run
+        env:
+          SHEET_START: ${{ inputs.start }}
         run: python tool/media/media.py ${{ inputs.mode }}
       - name: Push results to media-out
         run: |

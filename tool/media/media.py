@@ -42,6 +42,8 @@ def thumb_url(u, width):
 
 def sheets():
     cand = json.load(open(os.path.join(HERE, 'candidates.json')))
+    start = int(os.environ.get('SHEET_START', '0'))
+    cand = [c for c in cand if c['i'] >= start]
     out = os.path.join(ROOT, 'out', 'sheets')
     os.makedirs(out, exist_ok=True)
     per, cols, cw, ch = 30, 6, 260, 300
@@ -60,7 +62,7 @@ def sheets():
             except Exception as e:  # noqa: BLE001
                 d.text((x + 10, y + 100), 'ERR', fill=(255, 0, 0), font=font)
             d.text((x + 6, y + ch - 30), f"#{r['i']} {r['role'].split(':', 1)[1][:16]}", fill=(255, 220, 120), font=font)
-        sheet.save(os.path.join(out, f'sheet_{s // per:02d}.jpg'), quality=80)
+        sheet.save(os.path.join(out, f'sheet_{start}_{s // per:02d}.jpg'), quality=80)
         print('sheet', s // per, flush=True)
 
 
