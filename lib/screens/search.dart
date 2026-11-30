@@ -67,12 +67,12 @@ class _SearchScreenState extends State<SearchScreen> {
                       height: 50,
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                       decoration: BoxDecoration(
-                        color: TC.paper,
+                        color: TC.surface,
                         borderRadius: BorderRadius.circular(25),
-                        border: Border.all(color: TC.red, width: 1.4),
+                        border: Border.all(color: TC.gold.withValues(alpha: 0.6), width: 1.2),
                       ),
                       child: Row(children: [
-                        const Icon(Icons.search_rounded, color: TC.red),
+                        const Icon(Icons.search_rounded, color: TC.gold),
                         const SizedBox(width: 8),
                         Expanded(
                           child: TextField(
@@ -121,7 +121,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                     child: SizedBox(
                                       width: 80,
                                       child: Column(children: [
-                                        TheyyamAvatar(englishName: t.name.en, seed: t.seed, size: 70),
+                                        TheyyamAvatar(theyyamKey: t.key, name: t.name.of(lang), size: 70),
                                         const SizedBox(height: 4),
                                         Text(t.name.of(lang),
                                             maxLines: 2,
@@ -136,7 +136,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             ),
                           if (festivals.isNotEmpty) SectionHeader(s.festivalsCount(festivals.length)),
                           for (var i = 0; i < festivals.length; i++)
-                            FestivalCard(festivals[i], index: i, key: ValueKey('$q${festivals[i].id}')),
+                            FestivalCard(festivals[i], index: i, compact: true, key: ValueKey('$q${festivals[i].id}')),
                           const SizedBox(height: 24),
                         ],
                       ),

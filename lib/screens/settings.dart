@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../app_state.dart';
-import '../art/patterns.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
+import '../photos.dart';
 import '../services/actions.dart';
 import '../theme.dart';
 
@@ -21,7 +21,7 @@ class SettingsScreen extends StatelessWidget {
     final fetched = app.data?.fetchedAt;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: TC.cream,
+        backgroundColor: TC.bg,
         surfaceTintColor: Colors.transparent,
         title: Text(s.language, style: displayFont(app.lang, size: 22)),
       ),
@@ -51,6 +51,29 @@ class SettingsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Text(s.dataCredit, textAlign: TextAlign.center, style: const TextStyle(color: TC.muted, fontSize: 12)),
+              const SizedBox(height: 18),
+              Text(s.photoCredits, style: displayFont(app.lang, size: 18)),
+              const SizedBox(height: 4),
+              Text(s.photoCreditsHint, style: const TextStyle(color: TC.muted, fontSize: 12)),
+              const SizedBox(height: 8),
+              for (final e in PhotoLibrary.instance.credits.entries)
+                InkWell(
+                  onTap: () => openUrl(e.value.source),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Row(children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image(image: PhotoLibrary.instance.image(e.key), width: 44, height: 44, fit: BoxFit.cover),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(e.value.line, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5)),
+                      ),
+                      const Icon(Icons.open_in_new_rounded, size: 16, color: TC.muted),
+                    ]),
+                  ),
+                ),
               if (fetched != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
@@ -60,7 +83,6 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
         ),
-        const MalabarSkyline(height: 170),
       ]),
     );
   }
@@ -83,7 +105,7 @@ class _LangTile extends StatelessWidget {
           duration: const Duration(milliseconds: 250),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
           decoration: BoxDecoration(
-            color: selected ? TC.red.withValues(alpha: 0.07) : TC.paper,
+            color: selected ? TC.red.withValues(alpha: 0.12) : TC.surface,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: selected ? TC.red : TC.line, width: selected ? 1.6 : 1),
           ),

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'app_state.dart';
 import 'data/repository.dart';
+import 'photos.dart';
 import 'screens/splash.dart';
 import 'services/notifications.dart';
 import 'theme.dart';
@@ -11,10 +12,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
+    statusBarIconBrightness: Brightness.light,
+    systemNavigationBarColor: Color(0xFF180A0B),
   ));
   final state = AppState(Repository());
-  await state.init();
+  await Future.wait([state.init(), PhotoLibrary.instance.load()]);
   // Notifications set up lazily too; this just warms the plugin.
   Notifications.instance.init().ignore();
   runApp(TheyyamApp(state: state));

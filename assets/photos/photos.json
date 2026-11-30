@@ -1,0 +1,483 @@
+{
+ "credits": {
+  "p5": {
+   "title": "Bali Theyyam Vellattam by Shagil kannur01.jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bali_Theyyam_Vellattam_by_Shagil_kannur01.jpg"
+  },
+  "p8": {
+   "title": "Theyyam Of Kerala 2023 (107).jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_Of_Kerala_2023_(107).jpg"
+  },
+  "p14": {
+   "title": "Bhairavan Theyyam.jpg",
+   "author": "Akshay Anil Photography",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bhairavan_Theyyam.jpg"
+  },
+  "p28": {
+   "title": "കുണ്ടോർ ചാമുണ്ഡി.jpg",
+   "author": "Kuttappan Chettan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:കുണ്ടോർ_ചാമുണ്ഡി.jpg"
+  },
+  "p33": {
+   "title": "Cheralath Bhagavathi (3).JPG",
+   "author": "Vaikoovery",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cheralath_Bhagavathi_(3).JPG"
+  },
+  "p40": {
+   "title": "20200220104341 IMG 7516 (1).jpg",
+   "author": "Kiranveluthan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:20200220104341_IMG_7516_(1).jpg"
+  },
+  "p50": {
+   "title": "Images taken during photowalk at Noonjingara Sree Kurumba Bhagavathi Temple, Azhikode South (19).jpg",
+   "author": "Rahul Sankar commissioned by Wikimedians of Kerala",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Images_taken_during_photowalk_at_Noonjingara_Sree_Kurumba_Bhagavathi_Temple,_Azhikode_South_(19).jpg"
+  },
+  "p64": {
+   "title": "Kaaranavar Theyyam001.jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kaaranavar_Theyyam001.jpg"
+  },
+  "p78": {
+   "title": "Kalichan Theyyam at Arayi Karthika Kavu uploads by Vijayanrajapuram 01.jpg",
+   "author": "Vijayanrajapuram",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kalichan_Theyyam_at_Arayi_Karthika_Kavu_uploads_by_Vijayanrajapuram_01.jpg"
+  },
+  "p87": {
+   "title": "Fierce and divine.jpg",
+   "author": "Avinash P C",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fierce_and_divine.jpg"
+  },
+  "p94": {
+   "title": "Kannangattu Bhagavathi(Close Up).jpg",
+   "author": "Vaikoovery",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kannangattu_Bhagavathi(Close_Up).jpg"
+  },
+  "p109": {
+   "title": "Karinjamundi (Kundora Chamundi) Theyyam (115).jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karinjamundi_(Kundora_Chamundi)_Theyyam_(115).jpg"
+  },
+  "p110": {
+   "title": "Karinkali Theyyam.jpg",
+   "author": "Abhiraj Panakkadan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karinkali_Theyyam.jpg"
+  },
+  "p121": {
+   "title": "Kathivannur veeran theyyam at Kannur, Kerala .jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kathivannur_veeran_theyyam_at_Kannur,_Kerala_.jpg"
+  },
+  "p128": {
+   "title": "Kshethrapalakan Make Up.jpg",
+   "author": "Vaikoovery",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kshethrapalakan_Make_Up.jpg"
+  },
+  "p132": {
+   "title": "Kudiveeran Theyyam.jpg",
+   "author": "Uajith",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kudiveeran_Theyyam.jpg"
+  },
+  "p139": {
+   "title": "Kurathi theyyam 2.jpg",
+   "author": "Vijayakumarblathur",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kurathi_theyyam_2.jpg"
+  },
+  "p141": {
+   "title": "Kuttichathan Theyyam portrait.jpg",
+   "author": "Abhiraj Panakkadan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kuttichathan_Theyyam_portrait.jpg"
+  },
+  "p150": {
+   "title": "Moolampetta bhagavathi theyyam.jpg",
+   "author": "Vijayakumarblathur",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Moolampetta_bhagavathi_theyyam.jpg"
+  },
+  "p157": {
+   "title": "Moovalamkuzhy chamundi theyyam photo by Vijayanrajapuram 03.jpg",
+   "author": "Vijayanrajapuram",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Moovalamkuzhy_chamundi_theyyam_photo_by_Vijayanrajapuram_03.jpg"
+  },
+  "p177": {
+   "title": "Mudiyett 26 (2).jpg",
+   "author": "Mrinal unni",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mudiyett_26_(2).jpg"
+  },
+  "p181": {
+   "title": "Nagakanya Theyyam.jpg",
+   "author": "LathikaKathirur",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nagakanya_Theyyam.jpg"
+  },
+  "p183": {
+   "title": "Narambil Bagavathi.jpg",
+   "author": "Nidhinvenu",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Narambil_Bagavathi.jpg"
+  },
+  "p190": {
+   "title": "Neeli.jpg",
+   "author": "Jeejaan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Neeli.jpg"
+  },
+  "p207": {
+   "title": "Pallivettaykkorumakan Theyyam 10.jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pallivettaykkorumakan_Theyyam_10.jpg"
+  },
+  "p214": {
+   "title": "Theyyam Panchuruli.jpg",
+   "author": "Balakrishnan Koyyal",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_Panchuruli.jpg"
+  },
+  "p224": {
+   "title": "Padar Kulangara Bhagavati.jpg",
+   "author": "Ajith U",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Padar_Kulangara_Bhagavati.jpg"
+  },
+  "p232": {
+   "title": "Poomaruthan (6).JPG",
+   "author": "Vaikoovery",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Poomaruthan_(6).JPG"
+  },
+  "p238": {
+   "title": "Pottan theyyam at Maruthodan tharavad 06.jpg",
+   "author": "Vijayanrajapuram",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pottan_theyyam_at_Maruthodan_tharavad_06.jpg"
+  },
+  "p241": {
+   "title": "Pulikkandan (1).jpg",
+   "author": "Vaikoovery",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pulikkandan_(1).jpg"
+  },
+  "p245": {
+   "title": "പുലിമറഞ്ഞ തൊണ്ടച്ചൻ തെയ്യം.jpg",
+   "author": "Kuttappan Chettan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:പുലിമറഞ്ഞ_തൊണ്ടച്ചൻ_തെയ്യം.jpg"
+  },
+  "p247": {
+   "title": "Puliyoor Kali Theyyam at Mathamangalam.jpg",
+   "author": "Sumalkv",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Puliyoor_Kali_Theyyam_at_Mathamangalam.jpg"
+  },
+  "p255": {
+   "title": "Puliyooru Kannan Theyyam Neeliyath tharavad.jpg",
+   "author": "Uajith",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Puliyooru_Kannan_Theyyam_Neeliyath_tharavad.jpg"
+  },
+  "p264": {
+   "title": "Puthiya Bhagavathi (3).jpg",
+   "author": "Vaikoovery",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Puthiya_Bhagavathi_(3).jpg"
+  },
+  "p270": {
+   "title": "പുതിയാറമ്പൻ ദൈവത്തിന്റെ വെള്ളാട്ടം.jpg",
+   "author": "Kuttappan Chettan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:പുതിയാറമ്പൻ_ദൈവത്തിന്റെ_വെള്ളാട്ടം.jpg"
+  },
+  "p277": {
+   "title": "THAYAPARADEWADA THEYYAM.jpg",
+   "author": "Adarshkulp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:THAYAPARADEWADA_THEYYAM.jpg"
+  },
+  "p288": {
+   "title": "Valiya Thampuratti Theyyam Narikode.jpg",
+   "author": "Mullookkaaran",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Valiya_Thampuratti_Theyyam_Narikode.jpg"
+  },
+  "p298": {
+   "title": "Theyyam - A North Kerala Traditional Art form - This Charactor is named \"Theechamundi Vellattam\" . This is in india Esp near Kannur area.jpg",
+   "author": "Rahul Chandran R",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_-_A_North_Kerala_Traditional_Art_form_-_This_Charactor_is_named_\"Theechamundi_Vellattam\"_._This_is_in_india_Esp_near_Kannur_area.jpg"
+  },
+  "p310": {
+   "title": "Thikoti shasthapan theyyam 4.jpg",
+   "author": "Lightframer007",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Thikoti_shasthapan_theyyam_4.jpg"
+  },
+  "p313": {
+   "title": "Fierce and transcendent.jpg",
+   "author": "Avinash P C",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fierce_and_transcendent.jpg"
+  },
+  "p321": {
+   "title": "Urpazhassi theyyam.jpg",
+   "author": "Vijayakumarblathur",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Urpazhassi_theyyam.jpg"
+  },
+  "p329": {
+   "title": "Vairi Ghathakan Theyyam.jpg",
+   "author": "Sreejithk2000",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vairi_Ghathakan_Theyyam.jpg"
+  },
+  "p333": {
+   "title": "Vasoorimala.jpg",
+   "author": "KaustubhShrm",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vasoorimala.jpg"
+  },
+  "p339": {
+   "title": "Thondachan and Vishnumoorthi Theyyam Ettikulam, Kannur 10.jpg",
+   "author": "Jinoy Tom Jacob",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Thondachan_and_Vishnumoorthi_Theyyam_Ettikulam,_Kannur_10.jpg"
+  },
+  "p349": {
+   "title": "Padarkulangara Veeran (2).jpg",
+   "author": "Vaikoovery",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Padarkulangara_Veeran_(2).jpg"
+  },
+  "p356": {
+   "title": "Karimgulikan.jpg",
+   "author": "Deepeshchandran",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karimgulikan.jpg"
+  },
+  "p361": {
+   "title": "Bhagavathi Thirra.jpg",
+   "author": "Photosbysid",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bhagavathi_Thirra.jpg"
+  },
+  "p367": {
+   "title": "Bhagavati Theyyam.jpg",
+   "author": "SEKHARAJ K S",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bhagavati_Theyyam.jpg"
+  },
+  "p368": {
+   "title": "Theyyam - the Divine dance.jpg",
+   "author": "Anushtupde",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_-_the_Divine_dance.jpg"
+  },
+  "p374": {
+   "title": "Manathana pothi.jpg",
+   "author": "Kuttappan Chettan",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Manathana_pothi.jpg"
+  },
+  "p420": {
+   "title": "Theyyam at peeleri vayanaattukulavan kaavu 01.jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_at_peeleri_vayanaattukulavan_kaavu_01.jpg"
+  },
+  "p421": {
+   "title": "Theyyam at peeleri vayanaattukulavan kaavu 02.jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_at_peeleri_vayanaattukulavan_kaavu_02.jpg"
+  },
+  "p425": {
+   "title": "Vayanattu Kulavan Vellattam.jpg",
+   "author": "Akshay Anil Photography",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vayanattu_Kulavan_Vellattam.jpg"
+  },
+  "p426": {
+   "title": "Vayanattukulavan .jpg",
+   "author": "Akshayanil7",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vayanattukulavan_.jpg"
+  },
+  "p458": {
+   "title": "Attire of red - Theyyam.jpg",
+   "author": "Adzac5848",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Attire_of_red_-_Theyyam.jpg"
+  },
+  "p459": {
+   "title": "The face art saying stories of the past.jpg",
+   "author": "Akshay Achuth",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:The_face_art_saying_stories_of_the_past.jpg"
+  },
+  "p461": {
+   "title": "Theyyam of Kerala 10.jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_of_Kerala_10.jpg"
+  },
+  "p462": {
+   "title": "Theyyam 1-IMG 8169 by Joseph Lazer.JPG",
+   "author": "Joseph Lazer",
+   "license": "CC BY-SA 2.5 in",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_1-IMG_8169_by_Joseph_Lazer.JPG"
+  },
+  "p485": {
+   "title": "Theyyam Of Kerala 2023 (100).jpg",
+   "author": "Shagil Kannur",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Theyyam_Of_Kerala_2023_(100).jpg"
+  },
+  "p515": {
+   "title": "Angakkulangara Bhagavathi Theyyam from Vishnumoorthy temple, Orie, Cheruvathur (30365).jpg",
+   "author": "Athulvis",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Angakkulangara_Bhagavathi_Theyyam_from_Vishnumoorthy_temple,_Orie,_Cheruvathur_(30365).jpg"
+  },
+  "p518": {
+   "title": "Private Theyyam 2024.jpg",
+   "author": "Ashleymzach",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Private_Theyyam_2024.jpg"
+  },
+  "p524": {
+   "title": "Ghandakarnan Theyyam at Kannur 001.jpeg",
+   "author": "Shagil Muzhappilangad",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ghandakarnan_Theyyam_at_Kannur_001.jpeg"
+  }
+ },
+ "theyyams": {
+  "gulikan": "p524",
+  "vishnumurthi": "p515",
+  "kuttichathan": "p141",
+  "puthiyabhagavathi": "p264",
+  "muthappan": "p177",
+  "puliyoorkali": "p247",
+  "pottan": "p238",
+  "bhairavan": "p14",
+  "puliyoorkannan": "p255",
+  "karanavar": "p64",
+  "oorpazhassi": "p321",
+  "pulikandan": "p241",
+  "vayanattukulavan": "p339",
+  "narambilbhagavathi": "p183",
+  "kudiveeran": "p132",
+  "muchilottubhagavathi": "p518",
+  "veeran": "p349",
+  "poomaruthan": "p232",
+  "bali": "p8",
+  "karimchamundi": "p109",
+  "vasoorimala": "p333",
+  "khandanarkelan": "p87",
+  "kalichan": "p78",
+  "uchittabhagavathi": "p313",
+  "moovalamkuzhichamundi": "p157",
+  "kathivannurveeran": "p121",
+  "theekuttichathan": "p310",
+  "panchuruli": "p214",
+  "neeliyarbhagavathi": "p190",
+  "cheralathbhagavathi": "p33",
+  "karandaivam": "p64",
+  "kandanarkelan": "p87",
+  "wayanattukulavan": "p339",
+  "daivathar": "p40",
+  "thampuratti": "p288",
+  "thaipparadevatha": "p277",
+  "theechamundi": "p298",
+  "chamundi": "p28",
+  "pulimaran": "p245",
+  "karinkalibhagavathi": "p110",
+  "moolampettabhagavathi": "p150",
+  "dhandan": "p50",
+  "vishnu": "p515",
+  "puthiyadaivam": "p264",
+  "vairajathan": "p329",
+  "kshetrapalakan": "p128",
+  "thiruvappana": "p177",
+  "vettakkorumakan": "p207",
+  "padarkulangarabhagavathi": "p224",
+  "chamundeswari": "p28",
+  "rakthachamundi": "p28",
+  "kundorchamundi": "p28",
+  "madayilchamundi": "p28",
+  "nagakanni": "p181",
+  "kathivanoorveeran": "p121",
+  "kurathiyamma": "p139",
+  "kurathi": "p139",
+  "kannanghattubhagavathi": "p94",
+  "kannangattubhagavathi": "p94",
+  "karinchamundi": "p109",
+  "thaiparadevatha": "p277",
+  "dandan": "p50",
+  "kaaranavar": "p64",
+  "karinkali": "p110",
+  "kshethrapalakan": "p128",
+  "kurathiamma": "p139",
+  "nagakanya": "p181",
+  "paatarkulangarabhagavathi": "p224",
+  "patarkulangarabhagavathi": "p224",
+  "pallivettaykkorumakan": "p207",
+  "pallivetakorumakan": "p207",
+  "pulimaranjathondachan": "p245",
+  "puthiyaramban": "p270",
+  "thayiparadevatha": "p277",
+  "uchitta": "p313",
+  "urpazhassi": "p321",
+  "vishnumoorthy": "p515"
+ },
+ "heroes": [
+  "p5",
+  "p356",
+  "p264",
+  "p177",
+  "p524",
+  "p8",
+  "p333",
+  "p94"
+ ],
+ "gallery": [
+  "p356",
+  "p367",
+  "p368",
+  "p420",
+  "p421",
+  "p425",
+  "p426",
+  "p458",
+  "p459",
+  "p461",
+  "p462",
+  "p485",
+  "p374",
+  "p361",
+  "p94",
+  "p5"
+ ]
+}

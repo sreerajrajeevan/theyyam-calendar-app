@@ -46,12 +46,12 @@ class _SavedScreenState extends State<SavedScreen> {
                       duration: const Duration(milliseconds: 250),
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                       decoration: BoxDecoration(
-                        color: _tab == i ? TC.red : TC.paper,
+                        color: _tab == i ? TC.red : TC.surface,
                         borderRadius: BorderRadius.circular(22),
                         border: Border.all(color: _tab == i ? TC.red : TC.line),
                       ),
                       child: Text(label,
-                          style: TextStyle(color: _tab == i ? Colors.white : TC.ink, fontWeight: FontWeight.w700)),
+                          style: TextStyle(color: _tab == i ? Colors.white : TC.text, fontWeight: FontWeight.w700)),
                     ),
                   ),
                 ),
@@ -70,7 +70,7 @@ class _SavedScreenState extends State<SavedScreen> {
                             padding: const EdgeInsets.only(bottom: 24),
                             physics: const BouncingScrollPhysics(),
                             itemCount: festivals.length,
-                            itemBuilder: (_, i) => FestivalCard(festivals[i], index: i),
+                            itemBuilder: (_, i) => FestivalCard(festivals[i], index: i, compact: true),
                           ))
                     : (theyyams.isEmpty
                         ? Center(child: EmptyState(title: s.nothingSaved, hint: s.nothingSavedHint, seed: 3))
@@ -88,7 +88,7 @@ class _SavedScreenState extends State<SavedScreen> {
                               return Pressable(
                                 onTap: () => TheyyamDetail.open(context, t),
                                 child: Column(children: [
-                                  TheyyamAvatar(englishName: t.name.en, seed: t.seed, size: 96),
+                                  TheyyamAvatar(theyyamKey: t.key, name: t.name.of(lang), size: 96),
                                   const SizedBox(height: 6),
                                   Text(t.name.of(lang),
                                       maxLines: 2,

@@ -73,9 +73,13 @@ class S {
   String get allDistricts => _t('All districts', 'എല്ലാ ജില്ലകളും', 'सभी ज़िले');
   String get website => _t('Visit website', 'വെബ്സൈറ്റ്', 'वेबसाइट');
   String get community => _t('Join WhatsApp community', 'വാട്സാപ്പ് കൂട്ടായ്മ', 'व्हाट्सऐप समुदाय');
-  String get dataCredit => _t('Festival data from theyyamcalendar.in · Theyyam photos from Theyyam Wiki',
+  String get dataCredit => _t('Festival data from theyyamcalendar.in · Photos from Wikimedia Commons',
       'ഉത്സവ വിവരങ്ങൾ: theyyamcalendar.in · ചിത്രങ്ങൾ: തെയ്യം വിക്കി',
       'उत्सव डेटा: theyyamcalendar.in · फ़ोटो: थेय्यम विकी');
+  String get photoCredits => _t('Photo credits', 'ഫോട്ടോ കടപ്പാട്', 'फ़ोटो श्रेय');
+  String get photoCreditsHint => _t('Photographs from Wikimedia Commons, used under their free licences. Tap to view the original.',
+      'വിക്കിമീഡിയ കോമൺസിൽ നിന്നുള്ള സ്വതന്ത്ര ലൈസൻസ് ചിത്രങ്ങൾ. യഥാർത്ഥ ചിത്രം കാണാൻ അമർത്തുക.',
+      'विकिमीडिया कॉमन्स की मुक्त लाइसेंस वाली तस्वीरें। मूल देखने के लिए टैप करें।');
   String get refresh => _t('Refresh data', 'വിവരങ്ങൾ പുതുക്കുക', 'डेटा रीफ़्रेश करें');
   String get theyyamsAt => _t('Theyyams', 'തെയ്യങ്ങൾ', 'थेय्यम');
   String get festivalsHere => _t('Festivals here', 'ഇവിടുത്തെ ഉത്സവങ്ങൾ', 'यहाँ के उत्सव');

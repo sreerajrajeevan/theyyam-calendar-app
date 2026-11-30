@@ -27,3 +27,11 @@ Locally: `flutter pub get && flutter run`.
    (base64 of the .jks), `TC_KEYSTORE_PASSWORD`, `TC_KEY_ALIAS`, `TC_KEY_PASSWORD`,
    or create `android/key.properties` locally (git-ignored).
 4. For the Play Store, build an app bundle: `flutter build appbundle --release`.
+
+## Photos
+All Theyyam photographs in `assets/photos/` come from Wikimedia Commons under free
+licences (CC BY / CC BY-SA / CC0 / public domain). Author and licence for each are in
+`assets/photos/photos.json`; the app shows them on every large photo and lists them all
+under Settings → Photo credits. To change the selection, edit
+`tool/media/selection.json` and run the **Media** workflow with `mode=build`
+(it also re-cuts the hero subjects with `rembg`).

@@ -138,7 +138,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${s.festivalsOn} ${s.date(_selected)}', style: displayFont(lang, size: 20, color: TC.redDeep)),
+                Text('${s.festivalsOn} ${s.date(_selected)}', style: displayFont(lang, size: 20)),
                 if (yd != null && yd.kollaDate.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
@@ -159,7 +159,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           else
             SliverList.builder(
               itemCount: dayList.length,
-              itemBuilder: (_, i) => FestivalCard(dayList[i], index: i, key: ValueKey('${_selected}_${dayList[i].id}')),
+              itemBuilder: (_, i) => FestivalCard(dayList[i], index: i, compact: true, key: ValueKey('${_selected}_${dayList[i].id}')),
             ),
           const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.only(top: 24), child: KolamBorder(height: 16))),
         ],
