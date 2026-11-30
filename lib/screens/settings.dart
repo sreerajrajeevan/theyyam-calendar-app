@@ -7,6 +7,7 @@ import '../data/repository.dart';
 import '../photos.dart';
 import '../services/actions.dart';
 import '../theme.dart';
+import '../widgets/common.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -30,6 +31,8 @@ class SettingsScreen extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              const Center(child: AppLogo(size: 120)),
+              const SizedBox(height: 18),
               for (var i = 0; i < Lang.values.length; i++)
                 _LangTile(lang: Lang.values[i], selected: app.lang == Lang.values[i], onTap: () => app.setLang(Lang.values[i]))
                     .animate()

@@ -117,6 +117,8 @@ class _TopBar extends StatelessWidget {
             border: Border(bottom: BorderSide(color: TC.line.withValues(alpha: solid))),
           ),
           child: Row(children: [
+            const AppLogo(size: 44),
+            const SizedBox(width: 8),
             Expanded(
               child: Pressable(
                 scale: 0.98,

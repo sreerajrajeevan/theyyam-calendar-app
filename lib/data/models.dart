@@ -96,6 +96,16 @@ class Festival {
 
   int get days => end.difference(start).inDays + 1;
 
+  /// The uploaded festival notice (poster) for this language, as a direct
+  /// image URL. Mirrors the website's pickNotice() + toDirectImageUrl().
+  String? noticeUrl(Lang l) {
+    final raw = image.of(l).trim();
+    if (raw.isEmpty) return null;
+    final m = RegExp(r'/d/([a-zA-Z0-9_-]+)').firstMatch(raw) ?? RegExp(r'[?&]id=([a-zA-Z0-9_-]+)').firstMatch(raw);
+    if (m != null) return 'https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600';
+    return raw.startsWith('http') ? raw : null;
+  }
+
   bool isOn(DateTime day) {
     final d = DateTime(day.year, day.month, day.day);
     return !d.isBefore(start) && !d.isAfter(end);

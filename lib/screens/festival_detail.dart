@@ -11,6 +11,7 @@ import '../services/notifications.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/depth_hero.dart';
+import '../widgets/notice_cover.dart';
 import 'theyyam_detail.dart';
 
 class FestivalDetail extends StatefulWidget {
@@ -53,8 +54,19 @@ class _FestivalDetailState extends State<FestivalDetail> {
     final yd = app.data?.yearDay(f.start);
     final hasReminder = app.remindersFor(f).isNotEmpty;
     final photoId = PhotoLibrary.instance.forFestival(f);
-    final poster = f.image.of(lang);
-    final h = MediaQuery.sizeOf(context).height * 0.62;
+    final notice = f.noticeUrl(lang);
+    final h = MediaQuery.sizeOf(context).height * (notice != null ? 0.78 : 0.62);
+    final Widget photoHero = photoId == null
+        ? const ColoredBox(color: TC.surface2)
+        : DepthHero(
+            photoId: photoId,
+            controller: _scroll,
+            embers: 0.8,
+            front: Align(
+              alignment: Alignment.bottomLeft,
+              child: Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 12), child: CreditTag(photoId)),
+            ),
+          );
 
     return Scaffold(
       body: Stack(children: [
@@ -67,17 +79,9 @@ class _FestivalDetailState extends State<FestivalDetail> {
                 height: h,
                 child: Hero(
                   tag: 'art-${f.id}',
-                  child: photoId == null
-                      ? const ColoredBox(color: TC.surface2)
-                      : DepthHero(
-                          photoId: photoId,
-                          controller: _scroll,
-                          embers: 0.8,
-                          front: Align(
-                            alignment: Alignment.bottomLeft,
-                            child: Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 12), child: CreditTag(photoId)),
-                          ),
-                        ),
+                  child: notice != null
+                      ? NoticeCover(url: notice, controller: _scroll, fallback: photoHero)
+                      : photoHero,
                 ),
               ),
             ),
@@ -127,16 +131,6 @@ class _FestivalDetailState extends State<FestivalDetail> {
                   if (f.notice.of(lang).isNotEmpty) ...[
                     SectionHeader(s.notice),
                     _Callout(icon: Icons.info_rounded, text: f.notice.of(lang)),
-                  ],
-                  if (poster.startsWith('http')) ...[
-                    SectionHeader(s.notice),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: FadeImage(poster, fit: BoxFit.fitWidth, fallback: const SizedBox(height: 0)),
-                      ),
-                    ),
                   ],
                   if (sched != null && sched.plain.isNotEmpty) ...[
                     SectionHeader(s.about),

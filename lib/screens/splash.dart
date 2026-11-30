@@ -8,6 +8,7 @@ import '../art/patterns.dart';
 import '../data/models.dart';
 import '../photos.dart';
 import '../theme.dart';
+import '../widgets/common.dart';
 import '../widgets/depth_hero.dart';
 import 'shell.dart';
 
@@ -79,6 +80,12 @@ class _SplashScreenState extends State<SplashScreen> {
     final front = SafeArea(
       child: Column(children: [
         const Spacer(),
+        const AppLogo(size: 112)
+            .animate(delay: 600.ms)
+            .scale(begin: const Offset(0.3, 0.3), duration: 900.ms, curve: Curves.easeOutBack)
+            .rotate(begin: -0.25, end: 0, duration: 900.ms, curve: Curves.easeOutCubic)
+            .fadeIn(duration: 400.ms),
+        const SizedBox(height: 14),
         Text(s.appName, textAlign: TextAlign.center, style: displayFont(app.lang, size: 38))
             .animate(delay: 900.ms)
             .fadeIn(duration: 700.ms)

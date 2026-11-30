@@ -71,4 +71,15 @@ void main() {
     expect(data.kavuLink(f, Lang.ml), endsWith('-ml.html'));
     expect(f.schedule(Lang.en)!.days, isNotEmpty);
   });
+
+  test('notice links: Drive share links become direct image URLs', () {
+    final data = CalendarData.parse(
+      dataCsv: File('assets/data/data.csv').readAsStringSync(),
+      yearCsv: File('assets/data/year_mapping.csv').readAsStringSync(),
+      slugsJson: File('assets/data/kavu_slugs.json').readAsStringSync(),
+    );
+    final withNotice = data.festivals.where((f) => f.noticeUrl(Lang.ml) != null).toList();
+    expect(withNotice, isNotEmpty);
+    expect(withNotice.first.noticeUrl(Lang.en), startsWith('https://'));
+  });
 }

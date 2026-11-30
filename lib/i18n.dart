@@ -80,6 +80,7 @@ class S {
   String get photoCreditsHint => _t('Photographs from Wikimedia Commons, used under their free licences. Tap to view the original.',
       'വിക്കിമീഡിയ കോമൺസിൽ നിന്നുള്ള സ്വതന്ത്ര ലൈസൻസ് ചിത്രങ്ങൾ. യഥാർത്ഥ ചിത്രം കാണാൻ അമർത്തുക.',
       'विकिमीडिया कॉमन्स की मुक्त लाइसेंस वाली तस्वीरें। मूल देखने के लिए टैप करें।');
+  String get viewNotice => _t('View notice', 'നോട്ടീസ് കാണുക', 'सूचना देखें');
   String get refresh => _t('Refresh data', 'വിവരങ്ങൾ പുതുക്കുക', 'डेटा रीफ़्रेश करें');
   String get theyyamsAt => _t('Theyyams', 'തെയ്യങ്ങൾ', 'थेय्यम');
   String get festivalsHere => _t('Festivals here', 'ഇവിടുത്തെ ഉത്സവങ്ങൾ', 'यहाँ के उत्सव');

@@ -75,13 +75,15 @@ class FadeImage extends StatelessWidget {
   final String url;
   final Widget fallback;
   final BoxFit fit;
-  const FadeImage(this.url, {super.key, required this.fallback, this.fit = BoxFit.cover});
+  final Alignment alignment;
+  const FadeImage(this.url, {super.key, required this.fallback, this.fit = BoxFit.cover, this.alignment = Alignment.center});
 
   @override
   Widget build(BuildContext context) {
     return Image.network(
       url,
       fit: fit,
+      alignment: alignment,
       frameBuilder: (_, child, frame, sync) {
         if (sync) return child;
         return Stack(fit: StackFit.expand, children: [
@@ -104,12 +106,12 @@ class FestivalPhoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = AppScope.of(context).lang;
-    final poster = festival.image.of(lang);
+    final poster = festival.noticeUrl(lang);
     final id = PhotoLibrary.instance.forFestival(festival);
     final photo = id == null
         ? const ColoredBox(color: TC.surface2)
         : ParallaxPhoto(image: PhotoLibrary.instance.image(id), extent: extent);
-    if (poster.startsWith('http')) return FadeImage(poster, fallback: photo);
+    if (poster != null) return FadeImage(poster, fallback: photo, alignment: const Alignment(0, -0.6));
     return photo;
   }
 }
@@ -341,4 +343,12 @@ class FooterKolam extends StatelessWidget {
         padding: EdgeInsets.only(top: 28),
         child: Opacity(opacity: 0.85, child: KolamBorder(height: 12)),
       );
+}
+
+/// The app's logo (round badge).
+class AppLogo extends StatelessWidget {
+  final double size;
+  const AppLogo({super.key, this.size = 40});
+  @override
+  Widget build(BuildContext context) => Image.asset('assets/brand/logo.png', width: size, height: size, filterQuality: FilterQuality.medium);
 }
