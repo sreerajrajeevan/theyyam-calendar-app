@@ -83,7 +83,7 @@ class _FestivalDetailState extends State<FestivalDetail> {
             ),
             SliverToBoxAdapter(
               child: Transform.translate(
-                offset: const Offset(0, -36),
+                offset: Offset.zero,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
