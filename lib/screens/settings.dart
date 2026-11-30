@@ -10,6 +10,11 @@ import '../services/ads.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
+const _privacyPolicyUrl = String.fromEnvironment(
+  'TC_PRIVACY_POLICY_URL',
+  defaultValue: '$siteBase/privacy-policy.html',
+);
+
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -50,7 +55,7 @@ class SettingsScreen extends StatelessWidget {
               _Link(
                 icon: Icons.policy_outlined,
                 label: s.privacyPolicy,
-                onTap: () => openUrl('$siteBase/privacy-policy.html'),
+                onTap: () => openUrl(_privacyPolicyUrl),
               ),
               ValueListenableBuilder<bool>(
                 valueListenable: CalendarAds.privacyOptionsRequired,

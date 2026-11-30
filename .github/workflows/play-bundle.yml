@@ -33,6 +33,7 @@ jobs:
           TC_KEY_ALIAS: upload
           TC_ADMOB_APP_ID: ${{ vars.TC_ADMOB_APP_ID }}
           TC_ADMOB_BANNER_ID: ${{ vars.TC_ADMOB_BANNER_ID }}
+          TC_PRIVACY_POLICY_URL: ${{ vars.TC_PRIVACY_POLICY_URL }}
         run: |
           set -euo pipefail
           umask 077
@@ -42,13 +43,18 @@ jobs:
           [[ "$TC_ADMOB_BANNER_ID" =~ ^ca-app-pub-[0-9]{16}/[0-9]{10}$ ]]
           [[ "${TC_ADMOB_APP_ID%~*}" == "${TC_ADMOB_BANNER_ID%/*}" ]]
           [[ "$TC_ADMOB_APP_ID" != ca-app-pub-3940256099942544~* ]]
+          [[ "$TC_PRIVACY_POLICY_URL" == https://?* ]] || {
+            echo "Set TC_PRIVACY_POLICY_URL to the published Android app privacy policy." >&2
+            exit 1
+          }
           export TC_KEYSTORE_PATH="$(mktemp "$RUNNER_TEMP/upload.XXXXXX.p12")"
           trap 'rm -f "$TC_KEYSTORE_PATH"' EXIT
           printf '%s' "$TC_KEYSTORE_BASE64" | base64 --decode > "$TC_KEYSTORE_PATH"
           unset TC_KEYSTORE_BASE64
           export TC_KEY_PASSWORD="$TC_KEYSTORE_PASSWORD"
           flutter build appbundle --release --dart-define=TC_PLAY_BUILD=true \
-            --dart-define="TC_ADMOB_BANNER_ID=$TC_ADMOB_BANNER_ID"
+            --dart-define="TC_ADMOB_BANNER_ID=$TC_ADMOB_BANNER_ID" \
+            --dart-define="TC_PRIVACY_POLICY_URL=$TC_PRIVACY_POLICY_URL"
       - name: Verify Play metadata, signature and 16 KB alignment
         env:
           TC_UPLOAD_CERT_SHA256: ${{ vars.TC_UPLOAD_CERT_SHA256 }}
