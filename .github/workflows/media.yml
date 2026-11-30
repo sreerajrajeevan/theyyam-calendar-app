@@ -1,0 +1,43 @@
+name: Media
+
+# Fetches free-licensed Theyyam photos from Wikimedia Commons.
+#   mode=sheets : contact sheets of candidate photos (for choosing)
+#   mode=build  : final app photos + subject cut-outs from tool/media/selection.json
+# Results are pushed to the 'media-out' branch.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: sheets or build
+        required: true
+        default: sheets
+
+permissions:
+  contents: write
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install tools
+        run: |
+          pip install pillow
+          if [ "${{ inputs.mode }}" = "build" ]; then pip install "rembg[cpu]"; fi
+      - name: Run
+        run: python tool/media/media.py ${{ inputs.mode }}
+      - name: Push results to media-out
+        run: |
+          mkdir -p /tmp/o
+          if [ -d out ]; then cp -r out /tmp/o/; fi
+          if [ -d assets/photos ]; then mkdir -p /tmp/o/assets && cp -r assets/photos /tmp/o/assets/; fi
+          cd /tmp/o
+          git init -q -b media-out
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -q -m "media ${{ inputs.mode }} for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" media-out
