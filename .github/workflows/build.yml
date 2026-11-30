@@ -55,14 +55,17 @@ jobs:
           TC_KEY_PASSWORD: ${{ secrets.TC_KEY_PASSWORD }}
         run: flutter build apk --release
 
-      - name: Build web preview
-        run: flutter build web --release --base-href ./ --no-web-resources-cdn
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: theyyam-calendar-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Build web preview
+        run: |
+          flutter build web --release --no-web-resources-cdn
+          # Relative base so the preview works from any folder.
+          sed -i 's|<base href="/">|<base href="./">|' build/web/index.html
 
       - name: Upload web preview
         uses: actions/upload-artifact@v4
