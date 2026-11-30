@@ -7,6 +7,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -72,3 +75,27 @@ jobs:
         with:
           name: theyyam-calendar-web
           path: build/web
+
+      - name: Publish APK as the "latest" GitHub Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk theyyam-calendar.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest theyyam-calendar.apk \
+            --title "Theyyam Calendar (latest build)" \
+            --notes "Built from ${GITHUB_SHA::7}. Install the APK on Android to try the app." \
+            --prerelease
+
+      - name: Push build outputs to the 'builds' branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p /tmp/builds && cp -r build/web /tmp/builds/web
+          cp build/app/outputs/flutter-apk/app-release.apk /tmp/builds/theyyam-calendar.apk
+          cd /tmp/builds
+          git init -q -b builds
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -q -m "Build outputs for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" builds
