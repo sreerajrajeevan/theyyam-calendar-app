@@ -300,7 +300,7 @@ class _TheyyamStrip extends StatelessWidget {
           return Pressable(
             onTap: t == null ? null : () => TheyyamDetail.open(context, t),
             child: SizedBox(
-              width: 86,
+              width: 96,
               child: Column(children: [
                 TheyyamAvatar(englishName: ref.name.en, seed: t?.seed ?? i, size: 78),
                 const SizedBox(height: 6),
@@ -308,7 +308,7 @@ class _TheyyamStrip extends StatelessWidget {
                     maxLines: 2,
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, height: 1.2)),
+                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, height: 1.2)),
               ]),
             ),
           ).animate().fadeIn(delay: (50 * i).ms).scale(begin: const Offset(0.85, 0.85), curve: Curves.easeOutBack);

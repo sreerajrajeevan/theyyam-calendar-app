@@ -5,6 +5,7 @@ name: Build app
 # app is compiled, tested and packaged.
 on:
   push:
+    branches-ignore: [builds]
   workflow_dispatch:
 
 permissions:

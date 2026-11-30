@@ -59,7 +59,8 @@ const _timeWordsIn = {
   'തുടർന്ന്': 'next',
 };
 
-final _startRe = RegExp(r'(?:^|[\s​;,.])D\s?1\s*:');
+// Any day marker starts the timetable (many festivals list from D2).
+final _startRe = RegExp(r'(?:^|[\s\u200b;,.])D\s?\d{1,2}\s*:');
 final _dayRe = RegExp(r'(?:^|[\s;,])D\s?(\d{1,2})\s*:');
 final _clockRe = RegExp(r'^(\d{1,2})[:.](\d{2})\s*');
 final _typeRe = RegExp(r'\(([^()]*)\)\s*$');

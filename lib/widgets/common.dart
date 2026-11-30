@@ -171,9 +171,15 @@ class TheyyamAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Crop in on the face so it reads at thumbnail size.
     final art = Container(
       color: TC.maroon,
-      child: Center(child: TheyyamFace(size: size * 1.15, palette: TheyyamPalette.forSeed(seed), play: false, glow: false)),
+      child: OverflowBox(
+        maxWidth: size * 2.1,
+        maxHeight: size * 2.1,
+        alignment: const Alignment(0, 0.32),
+        child: TheyyamFace(size: size * 2.1, palette: TheyyamPalette.forSeed(seed), play: false, glow: false),
+      ),
     );
     return ClipRRect(
       borderRadius: BorderRadius.circular(size * 0.28),

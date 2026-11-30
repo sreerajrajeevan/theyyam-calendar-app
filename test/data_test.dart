@@ -36,6 +36,13 @@ void main() {
       expect(s.days[1].items.single.time!.ampm, '4:00 AM');
     });
 
+    test('timetables may start from day 2', () {
+      final s = parseSchedule('D2: From morning various Theyyam (Purapadu); 22:00 Kuttitheyyam; D3: 04:00 Vettakkorumakan;')!;
+      expect(s.plain, '');
+      expect(s.days.map((d) => d.n), [2, 3]);
+      expect(s.days.first.items.first.name, 'From morning various Theyyam');
+    });
+
     test('timed list without day markers becomes one day', () {
       final s = parseSchedule('04:00 Agni Khanda Karnan Theyyam; 09:00 Gulikan Theyyam')!;
       expect(s.days.length, 1);
