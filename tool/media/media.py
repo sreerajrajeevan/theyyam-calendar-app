@@ -103,7 +103,7 @@ def build():
     manifest = {
         'credits': credits,
         'theyyams': sel.get('theyyams', {}),
-        'heroes': [p['id'] for p in sel['photos'] if p.get('cutout')],
+        'heroes': sel.get('heroes_order') or [p['id'] for p in sel['photos'] if p.get('cutout')],
         'gallery': sel.get('gallery', []),
     }
     json.dump(manifest, open(os.path.join(out, 'photos.json'), 'w'), ensure_ascii=False, indent=1)

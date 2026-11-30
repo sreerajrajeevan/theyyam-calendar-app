@@ -1,0 +1,421 @@
+{
+ "photos": [
+  {
+   "i": 5,
+   "id": "p5",
+   "cutout": true
+  },
+  {
+   "i": 8,
+   "id": "p8",
+   "cutout": true
+  },
+  {
+   "i": 14,
+   "id": "p14",
+   "cutout": false
+  },
+  {
+   "i": 28,
+   "id": "p28",
+   "cutout": false
+  },
+  {
+   "i": 33,
+   "id": "p33",
+   "cutout": false
+  },
+  {
+   "i": 40,
+   "id": "p40",
+   "cutout": false
+  },
+  {
+   "i": 50,
+   "id": "p50",
+   "cutout": false
+  },
+  {
+   "i": 64,
+   "id": "p64",
+   "cutout": false
+  },
+  {
+   "i": 78,
+   "id": "p78",
+   "cutout": false
+  },
+  {
+   "i": 87,
+   "id": "p87",
+   "cutout": false
+  },
+  {
+   "i": 94,
+   "id": "p94",
+   "cutout": true
+  },
+  {
+   "i": 109,
+   "id": "p109",
+   "cutout": false
+  },
+  {
+   "i": 110,
+   "id": "p110",
+   "cutout": false
+  },
+  {
+   "i": 121,
+   "id": "p121",
+   "cutout": false
+  },
+  {
+   "i": 128,
+   "id": "p128",
+   "cutout": false
+  },
+  {
+   "i": 132,
+   "id": "p132",
+   "cutout": false
+  },
+  {
+   "i": 139,
+   "id": "p139",
+   "cutout": false
+  },
+  {
+   "i": 141,
+   "id": "p141",
+   "cutout": false
+  },
+  {
+   "i": 150,
+   "id": "p150",
+   "cutout": false
+  },
+  {
+   "i": 157,
+   "id": "p157",
+   "cutout": false
+  },
+  {
+   "i": 177,
+   "id": "p177",
+   "cutout": true
+  },
+  {
+   "i": 181,
+   "id": "p181",
+   "cutout": false
+  },
+  {
+   "i": 183,
+   "id": "p183",
+   "cutout": false
+  },
+  {
+   "i": 190,
+   "id": "p190",
+   "cutout": false
+  },
+  {
+   "i": 207,
+   "id": "p207",
+   "cutout": false
+  },
+  {
+   "i": 214,
+   "id": "p214",
+   "cutout": false
+  },
+  {
+   "i": 224,
+   "id": "p224",
+   "cutout": false
+  },
+  {
+   "i": 232,
+   "id": "p232",
+   "cutout": false
+  },
+  {
+   "i": 238,
+   "id": "p238",
+   "cutout": false
+  },
+  {
+   "i": 241,
+   "id": "p241",
+   "cutout": false
+  },
+  {
+   "i": 245,
+   "id": "p245",
+   "cutout": false
+  },
+  {
+   "i": 247,
+   "id": "p247",
+   "cutout": false
+  },
+  {
+   "i": 255,
+   "id": "p255",
+   "cutout": false
+  },
+  {
+   "i": 264,
+   "id": "p264",
+   "cutout": true
+  },
+  {
+   "i": 270,
+   "id": "p270",
+   "cutout": false
+  },
+  {
+   "i": 277,
+   "id": "p277",
+   "cutout": false
+  },
+  {
+   "i": 288,
+   "id": "p288",
+   "cutout": false
+  },
+  {
+   "i": 298,
+   "id": "p298",
+   "cutout": false
+  },
+  {
+   "i": 310,
+   "id": "p310",
+   "cutout": false
+  },
+  {
+   "i": 313,
+   "id": "p313",
+   "cutout": false
+  },
+  {
+   "i": 321,
+   "id": "p321",
+   "cutout": false
+  },
+  {
+   "i": 329,
+   "id": "p329",
+   "cutout": false
+  },
+  {
+   "i": 333,
+   "id": "p333",
+   "cutout": true
+  },
+  {
+   "i": 339,
+   "id": "p339",
+   "cutout": false
+  },
+  {
+   "i": 349,
+   "id": "p349",
+   "cutout": false
+  },
+  {
+   "i": 356,
+   "id": "p356",
+   "cutout": true
+  },
+  {
+   "i": 361,
+   "id": "p361",
+   "cutout": false
+  },
+  {
+   "i": 367,
+   "id": "p367",
+   "cutout": false
+  },
+  {
+   "i": 368,
+   "id": "p368",
+   "cutout": false
+  },
+  {
+   "i": 374,
+   "id": "p374",
+   "cutout": false
+  },
+  {
+   "i": 420,
+   "id": "p420",
+   "cutout": false
+  },
+  {
+   "i": 421,
+   "id": "p421",
+   "cutout": false
+  },
+  {
+   "i": 425,
+   "id": "p425",
+   "cutout": false
+  },
+  {
+   "i": 426,
+   "id": "p426",
+   "cutout": false
+  },
+  {
+   "i": 458,
+   "id": "p458",
+   "cutout": false
+  },
+  {
+   "i": 459,
+   "id": "p459",
+   "cutout": false
+  },
+  {
+   "i": 461,
+   "id": "p461",
+   "cutout": false
+  },
+  {
+   "i": 462,
+   "id": "p462",
+   "cutout": false
+  },
+  {
+   "i": 485,
+   "id": "p485",
+   "cutout": false
+  },
+  {
+   "i": 515,
+   "id": "p515",
+   "cutout": false
+  },
+  {
+   "i": 518,
+   "id": "p518",
+   "cutout": false
+  },
+  {
+   "i": 524,
+   "id": "p524",
+   "cutout": true
+  }
+ ],
+ "theyyams": {
+  "gulikan": "p524",
+  "vishnumurthi": "p515",
+  "kuttichathan": "p141",
+  "puthiyabhagavathi": "p264",
+  "muthappan": "p177",
+  "puliyoorkali": "p247",
+  "pottan": "p238",
+  "bhairavan": "p14",
+  "puliyoorkannan": "p255",
+  "karanavar": "p64",
+  "oorpazhassi": "p321",
+  "pulikandan": "p241",
+  "vayanattukulavan": "p339",
+  "narambilbhagavathi": "p183",
+  "kudiveeran": "p132",
+  "muchilottubhagavathi": "p518",
+  "veeran": "p349",
+  "poomaruthan": "p232",
+  "bali": "p8",
+  "karimchamundi": "p109",
+  "vasoorimala": "p333",
+  "khandanarkelan": "p87",
+  "kalichan": "p78",
+  "uchittabhagavathi": "p313",
+  "moovalamkuzhichamundi": "p157",
+  "kathivannurveeran": "p121",
+  "theekuttichathan": "p310",
+  "panchuruli": "p214",
+  "neeliyarbhagavathi": "p190",
+  "cheralathbhagavathi": "p33",
+  "karandaivam": "p64",
+  "kandanarkelan": "p87",
+  "wayanattukulavan": "p339",
+  "daivathar": "p40",
+  "thampuratti": "p288",
+  "thaipparadevatha": "p277",
+  "theechamundi": "p298",
+  "chamundi": "p28",
+  "pulimaran": "p245",
+  "karinkalibhagavathi": "p110",
+  "moolampettabhagavathi": "p150",
+  "dhandan": "p50",
+  "vishnu": "p515",
+  "puthiyadaivam": "p264",
+  "vairajathan": "p329",
+  "kshetrapalakan": "p128",
+  "thiruvappana": "p177",
+  "vettakkorumakan": "p207",
+  "padarkulangarabhagavathi": "p224",
+  "chamundeswari": "p28",
+  "rakthachamundi": "p28",
+  "kundorchamundi": "p28",
+  "madayilchamundi": "p28",
+  "nagakanni": "p181",
+  "kathivanoorveeran": "p121",
+  "kurathiyamma": "p139",
+  "kurathi": "p139",
+  "kannanghattubhagavathi": "p94",
+  "kannangattubhagavathi": "p94",
+  "karinchamundi": "p109",
+  "thaiparadevatha": "p277",
+  "dandan": "p50",
+  "kaaranavar": "p64",
+  "karinkali": "p110",
+  "kshethrapalakan": "p128",
+  "kurathiamma": "p139",
+  "nagakanya": "p181",
+  "paatarkulangarabhagavathi": "p224",
+  "patarkulangarabhagavathi": "p224",
+  "pallivettaykkorumakan": "p207",
+  "pallivetakorumakan": "p207",
+  "pulimaranjathondachan": "p245",
+  "puthiyaramban": "p270",
+  "thayiparadevatha": "p277",
+  "uchitta": "p313",
+  "urpazhassi": "p321",
+  "vishnumoorthy": "p515"
+ },
+ "gallery": [
+  "p356",
+  "p367",
+  "p368",
+  "p420",
+  "p421",
+  "p425",
+  "p426",
+  "p458",
+  "p459",
+  "p461",
+  "p462",
+  "p485",
+  "p374",
+  "p361",
+  "p94",
+  "p5"
+ ],
+ "heroes_order": [
+  "p5",
+  "p356",
+  "p264",
+  "p177",
+  "p524",
+  "p8",
+  "p333",
+  "p94"
+ ]
+}
