@@ -7,11 +7,10 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../app_state.dart';
 import '../data/models.dart';
 import '../photos.dart';
-import '../services/ads.dart';
+import '../services/play_updates.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/depth_hero.dart';
-import '../widgets/feed_banner.dart';
 import 'festival_detail.dart';
 import 'search.dart';
 import 'settings.dart';
@@ -32,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(CalendarAds.gatherConsent());
+      if (mounted) unawaited(checkForPlayUpdate(AppScope.read(context).s));
     });
   }
 
@@ -92,15 +91,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 SliverToBoxAdapter(child: EmptyState(title: s.noUpcoming))
               else
                 SliverList.builder(
-                  itemCount: upcoming.length.clamp(0, 30) +
-                      (CalendarAds.enabled && upcoming.length > 3 ? 1 : 0),
-                  itemBuilder: (_, i) {
-                    const bannerIndex = 3;
-                    final showBanner = CalendarAds.enabled && upcoming.length > bannerIndex;
-                    if (showBanner && i == bannerIndex) return const FeedBanner();
-                    final festivalIndex = showBanner && i > bannerIndex ? i - 1 : i;
-                    return FestivalCard(upcoming[festivalIndex], index: festivalIndex);
-                  },
+                  itemCount: upcoming.length.clamp(0, 30),
+                  itemBuilder: (_, i) => FestivalCard(upcoming[i], index: i),
                 ),
               const SliverToBoxAdapter(child: FooterKolam()),
             ],

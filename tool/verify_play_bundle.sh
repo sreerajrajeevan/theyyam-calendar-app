@@ -37,11 +37,30 @@ location_permissions = {
     "android.permission.ACCESS_FINE_LOCATION",
     "android.permission.ACCESS_BACKGROUND_LOCATION",
 }
-if any(permission.get(android + "name") in location_permissions
-       for permission in root.findall("uses-permission")):
+permissions = {
+    entry.get(android + "name", "") for entry in root
+    if entry.tag.startswith("uses-permission")
+}
+if permissions & location_permissions:
     sys.exit("The Play bundle requests unexpected location permissions.")
 
+if any("AD_ID" in name or "AD_SERVICES" in name or "ADSERVICES" in name
+       for name in permissions):
+    sys.exit("The Play bundle requests unexpected advertising permissions.")
+
 with ZipFile(bundle) as archive:
+    forbidden = (
+        b"Lcom/google/android/gms/ads/",
+        b"Lcom/google/ads/mediation/",
+        b"Lcom/google/android/ump/",
+        b"Lio/flutter/plugins/googlemobileads/",
+    )
+    for name in archive.namelist():
+        if name.endswith(".dex") and any(
+            marker in archive.read(name) for marker in forbidden
+        ):
+            sys.exit(f"Advertising SDK classes found in {name}.")
+
     libraries = [
         name for name in archive.namelist()
         if name.endswith(".so") and any(
@@ -67,5 +86,5 @@ with ZipFile(bundle) as archive:
         ):
             sys.exit(f"Native library fails 16 KB ELF alignment: {name}")
 
-print(f"Validated Play package, version, target SDK, upload certificate and {len(libraries)} native libraries.")
+print(f"Validated Play package, version, target SDK, upload certificate and {len(libraries)} native libraries. No advertising SDK classes or permissions.")
 PY

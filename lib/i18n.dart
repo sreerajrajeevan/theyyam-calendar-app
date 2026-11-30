@@ -51,8 +51,10 @@ class S {
   String get noResults => _t('No matches. Try a kavu, Theyyam or place name.', 'ഫലങ്ങളില്ല. മറ്റൊരു പേര് ശ്രമിക്കുക.', 'कोई परिणाम नहीं। कोई और नाम आज़माएं।');
   String get searchPrompt => _t('Search across all festivals', 'എല്ലാ ഉത്സവങ്ങളിലും തിരയുക', 'सभी उत्सवों में खोजें');
   String get language => _t('Language', 'ഭാഷ', 'भाषा');
+  String get updateReady => _t('The update is ready to install.', 'അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യാൻ തയ്യാറാണ്.', 'अपडेट इंस्टॉल करने के लिए तैयार है।');
+  String get restart => _t('Restart', 'വീണ്ടും തുറക്കുക', 'फिर से शुरू करें');
+  String get later => _t('Later', 'പിന്നീട്', 'बाद में');
   String get privacyPolicy => _t('Privacy policy', 'സ്വകാര്യതാ നയം', 'गोपनीयता नीति');
-  String get privacyOptions => _t('Privacy options', 'സ്വകാര്യതാ ഓപ്ഷനുകൾ', 'गोपनीयता विकल्प');
   String get settings => _t('Settings', 'ക്രമീകരണങ്ങൾ', 'सेटिंग्स');
   String get reminders => _t('Reminders', 'ഓർമ്മപ്പെടുത്തലുകൾ', 'रिमाइंडर');
   String get festivalAlerts => _t('Get festival alerts', 'ഉത്സവ അറിയിപ്പുകൾ', 'उत्सव अलर्ट पाएं');

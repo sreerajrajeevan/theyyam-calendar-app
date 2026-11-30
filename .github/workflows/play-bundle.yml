@@ -31,18 +31,12 @@ jobs:
           TC_KEYSTORE_BASE64: ${{ secrets.TC_KEYSTORE_BASE64 }}
           TC_KEYSTORE_PASSWORD: ${{ secrets.TC_KEYSTORE_PASSWORD }}
           TC_KEY_ALIAS: upload
-          TC_ADMOB_APP_ID: ${{ vars.TC_ADMOB_APP_ID }}
-          TC_ADMOB_BANNER_ID: ${{ vars.TC_ADMOB_BANNER_ID }}
-          TC_PRIVACY_POLICY_URL: ${{ vars.TC_PRIVACY_POLICY_URL }}
+          TC_PRIVACY_POLICY_URL: ${{ vars.TC_PRIVACY_POLICY_URL || 'https://www.theyyamcalendar.in/privacy-policy.html' }}
         run: |
           set -euo pipefail
           umask 077
           : "${TC_KEYSTORE_BASE64:?Configure the Play upload keystore as an encrypted environment secret}"
           : "${TC_KEYSTORE_PASSWORD:?Configure the Play upload keystore password as an encrypted environment secret}"
-          [[ "$TC_ADMOB_APP_ID" =~ ^ca-app-pub-[0-9]{16}~[0-9]{10}$ ]]
-          [[ "$TC_ADMOB_BANNER_ID" =~ ^ca-app-pub-[0-9]{16}/[0-9]{10}$ ]]
-          [[ "${TC_ADMOB_APP_ID%~*}" == "${TC_ADMOB_BANNER_ID%/*}" ]]
-          [[ "$TC_ADMOB_APP_ID" != ca-app-pub-3940256099942544~* ]]
           [[ "$TC_PRIVACY_POLICY_URL" == https://?* ]] || {
             echo "Set TC_PRIVACY_POLICY_URL to the published Android app privacy policy." >&2
             exit 1
@@ -53,7 +47,6 @@ jobs:
           unset TC_KEYSTORE_BASE64
           export TC_KEY_PASSWORD="$TC_KEYSTORE_PASSWORD"
           flutter build appbundle --release --dart-define=TC_PLAY_BUILD=true \
-            --dart-define="TC_ADMOB_BANNER_ID=$TC_ADMOB_BANNER_ID" \
             --dart-define="TC_PRIVACY_POLICY_URL=$TC_PRIVACY_POLICY_URL"
       - name: Verify Play metadata, signature and 16 KB alignment
         env:

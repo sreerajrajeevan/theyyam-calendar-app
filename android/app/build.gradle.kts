@@ -24,7 +24,6 @@ fun signingValue(property: String, env: String): String? =
 val playRelease = System.getenv("TC_PLAY_RELEASE") == "true"
 val releaseStoreFile = signingValue("storeFile", "TC_KEYSTORE_PATH")
 val hasReleaseKey = releaseStoreFile != null && file(releaseStoreFile).isFile
-val admobAppId = System.getenv("TC_ADMOB_APP_ID")
 val dartDefines = providers.gradleProperty("dart-defines").orNull.orEmpty()
     .split(',')
     .filter { it.isNotEmpty() }
@@ -66,9 +65,6 @@ android {
         }
         minSdk = flutter.minSdkVersion
         targetSdk = maxOf(36, flutter.targetSdkVersion)
-        manifestPlaceholders["admobAppId"] =
-            if (playRelease && !admobAppId.isNullOrBlank()) admobAppId
-            else "ca-app-pub-3940256099942544~3347511713"
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
@@ -102,6 +98,7 @@ android {
 }
 
 dependencies {
+    implementation("com.google.android.play:app-update:2.1.0")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
