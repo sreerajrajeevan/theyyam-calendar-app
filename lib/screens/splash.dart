@@ -79,8 +79,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 .animate()
                 .scale(begin: const Offset(0.4, 0.4), duration: 1100.ms, curve: Curves.easeOutBack)
                 .fadeIn(duration: 600.ms)
-                .then()
-                .shimmer(duration: 1400.ms, color: TC.gold.withValues(alpha: 0.35)),
+                .shimmer(delay: 1100.ms, duration: 1400.ms, color: TC.gold.withValues(alpha: 0.35)),
             const SizedBox(height: 18),
             Text(s.appName, textAlign: TextAlign.center, style: displayFont(app.lang, size: 40, color: Colors.white))
                 .animate(delay: 500.ms)
