@@ -58,13 +58,25 @@ jobs:
           TC_KEYSTORE_PASSWORD: ${{ secrets.TC_KEYSTORE_PASSWORD }}
           TC_KEY_ALIAS: ${{ secrets.TC_KEY_ALIAS }}
           TC_KEY_PASSWORD: ${{ secrets.TC_KEY_PASSWORD }}
-        run: flutter build apk --release
+        # Obfuscated Dart code is smaller; the symbols to read crash reports are
+        # kept in the 'debug-symbols' artifact. Besides the all-phones APK, build
+        # one APK per CPU type (what Google Play does itself with the app bundle).
+        run: |
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols --split-per-abi
+          ls -la build/app/outputs/flutter-apk/
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: theyyam-calendar-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/*.apk
+
+      - name: Upload debug symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-symbols
+          path: build/symbols
 
       - name: Build web preview
         run: |
@@ -83,18 +95,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk theyyam-calendar.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk theyyam-calendar.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk theyyam-calendar-old-phones.apk
+          cp build/app/outputs/flutter-apk/app-release.apk theyyam-calendar-universal.apk
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest theyyam-calendar.apk \
+          gh release create latest theyyam-calendar.apk theyyam-calendar-old-phones.apk theyyam-calendar-universal.apk \
             --title "Theyyam Calendar (latest build)" \
-            --notes "Built from ${GITHUB_SHA::7}. Install the APK on Android to try the app." \
+            --notes "Built from ${GITHUB_SHA::7}. theyyam-calendar.apk fits almost every phone (64-bit); use theyyam-calendar-old-phones.apk for old 32-bit phones, or the universal APK if unsure." \
             --prerelease
 
       - name: Push build outputs to the 'builds' branch
         if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p /tmp/builds && cp -r build/web /tmp/builds/web
-          cp build/app/outputs/flutter-apk/app-release.apk /tmp/builds/theyyam-calendar.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk /tmp/builds/theyyam-calendar.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk /tmp/builds/theyyam-calendar-old-phones.apk
+          cp build/app/outputs/flutter-apk/app-release.apk /tmp/builds/theyyam-calendar-universal.apk
           cd /tmp/builds
           git init -q -b builds
           git config user.name "github-actions"

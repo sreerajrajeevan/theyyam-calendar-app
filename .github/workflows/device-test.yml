@@ -24,6 +24,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Build the release APK (as shipped, R8 + obfuscation) for the emulator
+        run: flutter build apk --release --obfuscate --split-debug-info=build/symbols --target-platform android-x64 --split-per-abi
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -37,7 +39,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash tool/device/run.sh
+          script: bash tool/device/run.sh && adb install -r build/app/outputs/flutter-apk/app-x86_64-release.apk && python3 tool/device/release_smoke.py
       - name: Push results to device-test
         if: always()
         run: |
