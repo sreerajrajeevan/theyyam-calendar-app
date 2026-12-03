@@ -7,6 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../app_state.dart';
 import '../data/models.dart';
 import '../photos.dart';
+import '../services/play_updates.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/depth_hero.dart';
@@ -25,6 +26,14 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(checkForPlayUpdate(AppScope.read(context).s));
+    });
+  }
 
   @override
   void dispose() {

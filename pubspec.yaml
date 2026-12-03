@@ -1,10 +1,10 @@
 name: theyyam_calendar
 description: Theyyam Calendar — festivals of North Malabar. Native app using the same data as theyyamcalendar.in.
 publish_to: 'none'
-version: 2.0.0+20
+version: 2.0.1+21
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
+  sdk: '>=3.10.0 <4.0.0'
   flutter: '>=3.24.0'
 
 dependencies:

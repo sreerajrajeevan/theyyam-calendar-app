@@ -13,3 +13,6 @@ android/local.properties
 android/key.properties
 **/*.jks
 **/*.keystore
+**/*.p12
+**/upload.pass
+**/GeneratedPluginRegistrant.java
