@@ -9,9 +9,23 @@ import 'i18n.dart';
 
 enum SyncState { idle, syncing, updated, offline }
 
-class AppState extends ChangeNotifier {
+class AppState extends ChangeNotifier with WidgetsBindingObserver {
   final Repository repo;
   AppState(this.repo);
+
+  /// Website data is fetched on launch, on pull-to-refresh, and again when the
+  /// app comes back to the foreground if the last check is older than this.
+  static const refreshAfter = Duration(minutes: 30);
+  DateTime? _lastCheck;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || sync == SyncState.syncing) return;
+    final last = _lastCheck;
+    if (last == null || DateTime.now().difference(last) > refreshAfter) {
+      unawaited(refresh());
+    }
+  }
 
   CalendarData? data;
   SyncState sync = SyncState.idle;
@@ -44,10 +58,12 @@ class AppState extends ChangeNotifier {
     }
     data = await repo.loadLocal();
     notifyListeners();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(refresh());
   }
 
   Future<void> refresh() async {
+    _lastCheck = DateTime.now();
     sync = SyncState.syncing;
     notifyListeners();
     try {

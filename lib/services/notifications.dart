@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show Color;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
@@ -23,7 +24,7 @@ class Notifications {
     tzdata.initializeTimeZones();
     _ist = tz.getLocation('Asia/Kolkata');
     const settings = InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('@drawable/ic_stat_notify'),
     );
     await _plugin.initialize(settings);
     _ready = true;
@@ -55,26 +56,48 @@ class Notifications {
       };
       final when = tz.TZDateTime(_ist, day.year, day.month, day.day, 7);
       if (when.isBefore(tz.TZDateTime.now(_ist))) continue;
-      await _plugin.zonedSchedule(
-        _id(f, w),
-        title,
-        body(w),
-        when,
-        const NotificationDetails(
-          android: AndroidNotificationDetails(
-            'festival_reminders',
-            'Festival reminders',
-            channelDescription: 'Reminders for saved Theyyam festivals',
-            importance: Importance.high,
-            priority: Priority.high,
-          ),
-        ),
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        payload: f.id,
-      );
+      await scheduleAt(_id(f, w), title, body(w), when, payload: f.id);
       count++;
     }
     return count;
+  }
+
+  static const _details = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'festival_reminders',
+      'Festival reminders',
+      channelDescription: 'Reminders for saved Theyyam festivals',
+      importance: Importance.high,
+      priority: Priority.high,
+      icon: 'ic_stat_notify',
+      color: Color(0xFFE2301F),
+    ),
+  );
+
+  /// Low-level scheduling, shared by [schedule] and the on-device test.
+  Future<void> scheduleAt(int id, String title, String body, tz.TZDateTime when, {String? payload}) async {
+    await init();
+    await _plugin.zonedSchedule(
+      id,
+      title,
+      body,
+      when,
+      _details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      payload: payload,
+    );
+  }
+
+  tz.Location get ist => _ist;
+
+  Future<List<PendingNotificationRequest>> pending() async {
+    await init();
+    return _plugin.pendingNotificationRequests();
+  }
+
+  Future<List<ActiveNotification>> active() async {
+    await init();
+    return _plugin.getActiveNotifications();
   }
 
   Future<void> cancel(Festival f) async {

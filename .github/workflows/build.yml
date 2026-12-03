@@ -5,7 +5,7 @@ name: Build app
 # app is compiled, tested and packaged.
 on:
   push:
-    branches-ignore: [builds, media-out]
+    branches-ignore: [builds, media-out, device-test]
     paths-ignore: ['tool/media/**', '.github/workflows/media.yml']
   workflow_dispatch:
 
