@@ -1,0 +1,9 @@
+tap English: "English" at 69,584
+tap search: "Search Theyyam, Kavu or Place" at 150,54
+tap festival card: "5
+DEC
+In 2 days
+Mambaram Keezhathur Nallakkandi Vadavathi Sr" at 160,520
+tap Remind Me: "Remind Me" at 234,516
+tap Save reminder: "Save reminder" at 160,598
+RESULT flow_ok=True snackbar_saved=True alarm_lines=3 crash_lines=0 error_lines=0
