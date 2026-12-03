@@ -49,12 +49,14 @@ def tap_label(pred, name, tries=4, swipe=False):
                 sh(f'adb shell input tap {x} {y}')
                 return True
         if swipe:
-            sh('adb shell input swipe 540 1700 540 900 400')
+            sh(f'adb shell input swipe {W // 2} {int(H * 0.8)} {W // 2} {int(H * 0.4)} 400')
         time.sleep(2)
     say(f'NOT FOUND: {name}')
     return False
 
 
+m = re.search(r'(\d+)x(\d+)', sh('adb shell wm size'))
+W, H = (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
 sh('adb shell cmd statusbar collapse')  # the debug test run leaves the shade open
 sh('adb shell input keyevent KEYCODE_HOME')
 sh('adb shell settings put system screen_off_timeout 1800000')
