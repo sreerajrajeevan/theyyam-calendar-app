@@ -15,6 +15,10 @@ on:
         description: first candidate index for sheets
         required: false
         default: '0'
+      only:
+        description: build only these photo ids (comma separated) into out/partial
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -35,6 +39,7 @@ jobs:
       - name: Run
         env:
           SHEET_START: ${{ inputs.start }}
+          ONLY: ${{ inputs.only }}
         run: python tool/media/media.py ${{ inputs.mode }}
       - name: Push results to media-out
         run: |

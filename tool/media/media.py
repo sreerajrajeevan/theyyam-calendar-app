@@ -69,7 +69,12 @@ def sheets():
 def build():
     sel = json.load(open(os.path.join(HERE, 'selection.json')))
     cand = {c['i']: c for c in json.load(open(os.path.join(HERE, 'candidates.json')))}
-    out = os.path.join(ROOT, 'assets', 'photos')
+    only = [x for x in os.environ.get('ONLY', '').split(',') if x]
+    if only:  # rebuild just these photos into out/partial (merged into the app by hand)
+        sel['photos'] = [p for p in sel['photos'] if p['id'] in only]
+        out = os.path.join(ROOT, 'out', 'partial')
+    else:
+        out = os.path.join(ROOT, 'assets', 'photos')
     os.makedirs(out, exist_ok=True)
     credits = {}
     remover = None
@@ -100,6 +105,9 @@ def build():
             'source': 'https://commons.wikimedia.org/wiki/File:' + c['t'].replace(' ', '_'),
         }
         print('photo', name, im.size, flush=True)
+    if only:
+        json.dump(credits, open(os.path.join(out, 'credits.json'), 'w'), ensure_ascii=False, indent=1)
+        return
     manifest = {
         'credits': credits,
         'theyyams': sel.get('theyyams', {}),
