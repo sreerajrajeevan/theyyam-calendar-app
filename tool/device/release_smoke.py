@@ -55,6 +55,9 @@ def tap_label(pred, name, tries=4, swipe=False):
     return False
 
 
+sh('adb shell cmd statusbar collapse')  # the debug test run leaves the shade open
+sh('adb shell input keyevent KEYCODE_HOME')
+sh('adb shell settings put system screen_off_timeout 1800000')
 sh(f'adb shell pm grant {PKG} android.permission.POST_NOTIFICATIONS')
 sh('adb logcat -c')
 sh(f'adb shell monkey -p {PKG} -c android.intent.category.LAUNCHER 1')
