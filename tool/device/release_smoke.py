@@ -69,9 +69,13 @@ shot('2-home')
 tap_label(lambda l, y: 'Search Theyyam' in l, 'search')
 time.sleep(2)
 sh('adb shell input text Muthappan')
-time.sleep(4)
+time.sleep(3)
+sh('adb shell input keyevent KEYCODE_ENTER')  # close the keyboard
+time.sleep(3)
 shot('3-search')
-ok = tap_label(lambda l, y: 'December' in l and y > 500, 'festival card')
+# an upcoming (not ongoing) festival, so the reminder times are still ahead
+ok = tap_label(lambda l, y: re.search(r'\bDEC\b|December', l, re.I) and 'Ongoing' not in l and y > 500,
+               'festival card', tries=6, swipe=True)
 time.sleep(5)
 shot('4-festival')
 ok = tap_label(lambda l, y: l.startswith('Remind Me'), 'Remind Me', tries=6, swipe=True) and ok
