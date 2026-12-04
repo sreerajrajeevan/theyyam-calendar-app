@@ -92,9 +92,14 @@ class Festival {
     required this.mapLink,
     required this.contact,
     required this.image,
+    this.onlyDays,
   });
 
-  int get days => end.difference(start).inDays + 1;
+  /// For rows that list their days (Neeliyar Kottam / Parassini): the day keys
+  /// (yyyy-mm-dd) the festival is on. Null means every day from start to end.
+  final Set<String>? onlyDays;
+
+  int get days => onlyDays?.length ?? end.difference(start).inDays + 1;
 
   /// The uploaded festival notice (poster) for this language, as a direct
   /// image URL. Mirrors the website's pickNotice() + toDirectImageUrl().
@@ -108,7 +113,9 @@ class Festival {
 
   bool isOn(DateTime day) {
     final d = DateTime(day.year, day.month, day.day);
-    return !d.isBefore(start) && !d.isAfter(end);
+    if (d.isBefore(start) || d.isAfter(end)) return false;
+    return onlyDays == null ||
+        onlyDays!.contains('${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
   }
 
   final Map<Lang, Schedule?> _sched = {};

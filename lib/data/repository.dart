@@ -67,11 +67,21 @@ class CalendarData {
       String g(String k) => r[k] ?? '';
       L3 l3(String base) => L3(ml: g(base), en: g('${base}_e'), hi: g('${base}_h'));
       final name = l3('kavu_name');
-      if (name.isEmpty) continue;
-      if (g('status').toLowerCase() == 'no') continue;
-      final start = _parseDate(g('start_date'));
-      if (start == null) continue;
-      final end = _parseDate(g('end_date')) ?? start;
+      // Same rows as the website (handleSuccess): Neeliyar Kottam / Parassini
+      // Madappura rows only need a name; every other row needs the mandatory
+      // columns and an admin-confirmed status. Unconfirmed rows stay hidden.
+      final pinned = _isYes(g('neeliyar_kottam')) || _isYes(g('parassini_madappura'));
+      if (pinned) {
+        if (g('kavu_name').trim().isEmpty) continue;
+      } else {
+        if (['kavu_name', 'start_date', 'end_date', 'theyyam_list'].any((k) => g(k).trim().isEmpty)) continue;
+        if (!const {'yes', 'y', 'confirmed', 'true'}.contains(g('status').trim().toLowerCase())) continue;
+      }
+      // Pinned rows may list their days in start_date ("2026-12-02, 05, 09").
+      final dayList = pinned ? _parseDateList(g('start_date')) : null;
+      final start = dayList?.first ?? _parseDate(g('start_date'));
+      final end = dayList?.last ?? _parseDate(g('end_date'));
+      if (start == null || end == null) continue;
 
       final ml = splitTheyyams(g('theyyam_list'));
       final en = splitTheyyams(g('theyyam_list_e'));
@@ -110,6 +120,7 @@ class CalendarData {
         mapLink: g('googlemap_link'),
         contact: g('contact_no'),
         image: L3(ml: g('image_url'), en: g('image_url_en'), hi: g('image_url_hi')),
+        onlyDays: dayList?.map(dayKey).toSet(),
       ));
     }
     festivals.sort((a, b) {
@@ -163,6 +174,30 @@ class CalendarData {
       kavuSlugs: slugs,
       fetchedAt: fetchedAt,
     );
+  }
+
+  static bool _isYes(String v) => v.trim().toLowerCase() == 'yes';
+
+  /// The website's parseDateList(): "2026-12-02, 05, 09" or "2026-12-30; 2027-01-02".
+  /// Bare day numbers take the year and month of the previous full date.
+  static List<DateTime>? _parseDateList(String raw) {
+    final s = raw.trim();
+    if (s.isEmpty || s.contains('T') || !RegExp(r'[,;]|\d\.\d').hasMatch(s)) return null;
+    final out = <DateTime>[];
+    int? y, m;
+    for (final tok in s.split(RegExp(r'[,;.\s]+'))) {
+      final full = RegExp(r'^(\d{4})-(\d{1,2})-(\d{1,2})$').firstMatch(tok);
+      if (full != null) {
+        y = int.parse(full[1]!);
+        m = int.parse(full[2]!);
+        out.add(DateTime(y, m, int.parse(full[3]!)));
+      } else if (RegExp(r'^\d{1,2}$').hasMatch(tok) && y != null) {
+        out.add(DateTime(y, m!, int.parse(tok)));
+      }
+    }
+    if (out.isEmpty) return null;
+    out.sort();
+    return out;
   }
 
   static DateTime? _parseDate(String s) {

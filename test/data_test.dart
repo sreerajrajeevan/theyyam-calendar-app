@@ -57,6 +57,54 @@ void main() {
     });
   });
 
+  group('only festivals the website shows', () {
+    const header = 'kavu_id,kavu_name,kavu_name_e,start_date,end_date,theyyam_list,theyyam_list_e,status,neeliyar_kottam,parassini_madappura';
+    CalendarData parse(List<String> rows) => CalendarData.parse(
+          dataCsv: [header, ...rows].join('\n'),
+          yearCsv: 'date\n',
+          slugsJson: '{}',
+        );
+
+    test('confirmed rows are shown, pending and incomplete rows are not', () {
+      final data = parse([
+        'k1,കാവ്1,Kavu 1,2026-12-05,2026-12-06,ഗുളികൻ,Gulikan,yes,,',
+        'k2,കാവ്2,Kavu 2,2026-12-05,2026-12-06,ഗുളികൻ,Gulikan,,,', // pending (no status)
+        'k3,കാവ്3,Kavu 3,2026-12-05,2026-12-06,ഗുളികൻ,Gulikan,no,,',
+        'k4,കാവ്4,Kavu 4,2026-12-05,2026-12-06,ഗുളികൻ,Gulikan,Confirmed,,',
+        'k5,കാവ്5,Kavu 5,2026-12-05,,ഗുളികൻ,Gulikan,yes,,', // no end date
+        'k6,കാവ്6,Kavu 6,2026-12-05,2026-12-06,,,yes,,', // no Theyyams
+        'k7,,Kavu 7,2026-12-05,2026-12-06,ഗുളികൻ,Gulikan,yes,,', // no Malayalam name
+      ]);
+      expect(data.festivals.map((f) => f.kavuId), ['k1', 'k4']);
+    });
+
+    test('Neeliyar Kottam / Parassini rows need no status and can list their dates', () {
+      final data = parse([
+        'p1,പറശ്ശിനി,Parassini,"2026-12-02, 05, 09",,,,,,yes',
+        'n1,നീലിയാർ,Neeliyar,2026-12-03,2026-12-03,,,,yes,',
+      ]);
+      final p = data.festivals.firstWhere((f) => f.kavuId == 'p1');
+      expect(p.start, DateTime(2026, 12, 2));
+      expect(p.end, DateTime(2026, 12, 9));
+      expect(p.isOn(DateTime(2026, 12, 5)), isTrue);
+      expect(p.isOn(DateTime(2026, 12, 6)), isFalse);
+      expect(data.on(DateTime(2026, 12, 3)).map((f) => f.kavuId), ['n1']);
+    });
+
+    test('website data of 4 Dec 2026: same festivals per day as the website', () {
+      final data = CalendarData.parse(
+        dataCsv: File('test/fixtures/website_data_2026-12-04.csv').readAsStringSync(),
+        yearCsv: File('assets/data/year_mapping.csv').readAsStringSync(),
+        slugsJson: File('assets/data/kavu_slugs.json').readAsStringSync(),
+      );
+      // 1,999 rows, of which 175 are confirmed or Neeliyar Kottam / Parassini rows.
+      expect(data.festivals.length, 175);
+      expect(data.on(DateTime(2026, 12, 4)).map((f) => f.kavuId).toSet(),
+          {'kav_0004', 'kav_0011', 'kav_0012', 'kav_0014', 'kav_0013', 'kav_0002'});
+      expect(data.on(DateTime(2026, 12, 10)).length, 9);
+    });
+  });
+
   test('bundled snapshot parses into festivals, theyyams and calendar days', () {
     final data = CalendarData.parse(
       dataCsv: File('assets/data/data.csv').readAsStringSync(),
