@@ -70,6 +70,7 @@ class S {
   String get offline => _t('Offline — showing saved data', 'ഓഫ്‌ലൈൻ — സേവ് ചെയ്ത വിവരങ്ങൾ', 'ऑफ़लाइन — सहेजा गया डेटा');
   String get ongoing => _t('Ongoing', 'നടക്കുന്നു', 'जारी');
   String inDays(int n) => _t('In $n days', '$n ദിവസത്തിനുള്ളിൽ', '$n दिन में');
+  String dayOf(int n, int total) => _t('Day $n of $total', '$total ദിവസത്തിൽ $n-ാം ദിവസം', '$total में से दिन $n');
   String get allDistricts => _t('All districts', 'എല്ലാ ജില്ലകളും', 'सभी ज़िले');
   String get website => _t('Visit website', 'വെബ്സൈറ്റ്', 'वेबसाइट');
   String get community => _t('Join WhatsApp community', 'വാട്സാപ്പ് കൂട്ടായ്മ', 'व्हाट्सऐप समुदाय');

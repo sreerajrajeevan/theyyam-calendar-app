@@ -101,6 +101,17 @@ class Festival {
 
   int get days => onlyDays?.length ?? end.difference(start).inDays + 1;
 
+  /// 1-based day of the festival that [day] is (for "Day 3 of 5").
+  int dayNumber(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    if (onlyDays != null) {
+      String k(DateTime x) => '${x.year}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
+      final list = onlyDays!.toList()..sort();
+      return list.indexOf(k(d)) + 1;
+    }
+    return d.difference(start).inDays + 1;
+  }
+
   /// The uploaded festival notice (poster) for this language, as a direct
   /// image URL. Mirrors the website's pickNotice() + toDirectImageUrl().
   String? noticeUrl(Lang l) {

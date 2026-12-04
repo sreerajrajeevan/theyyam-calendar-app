@@ -339,7 +339,6 @@ class _CoverFlowState extends State<_CoverFlow> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final lang = app.lang;
-    final lib = PhotoLibrary.instance;
     return SizedBox(
       height: 300,
       child: PageView.builder(
@@ -347,7 +346,6 @@ class _CoverFlowState extends State<_CoverFlow> {
         itemCount: widget.festivals.length,
         itemBuilder: (context, i) {
           final f = widget.festivals[i];
-          final id = lib.forFestival(f);
           return AnimatedBuilder(
             animation: _pc,
             builder: (context, child) {
@@ -361,7 +359,7 @@ class _CoverFlowState extends State<_CoverFlow> {
               return Transform(
                 alignment: d > 0 ? Alignment.centerLeft : Alignment.centerRight,
                 transform: m,
-                child: Opacity(opacity: (1 - d.abs() * 0.35).clamp(0.3, 1.0), child: _card(context, f, id, d, lang)),
+                child: Opacity(opacity: (1 - d.abs() * 0.35).clamp(0.3, 1.0), child: _card(context, f, d, lang)),
               );
             },
           );
@@ -370,7 +368,7 @@ class _CoverFlowState extends State<_CoverFlow> {
     ).animate().fadeIn(duration: 600.ms).slideX(begin: 0.15, end: 0, curve: Curves.easeOutCubic);
   }
 
-  Widget _card(BuildContext context, Festival f, String? id, double d, Lang lang) {
+  Widget _card(BuildContext context, Festival f, double d, Lang lang) {
     final s = AppScope.of(context).s;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -379,14 +377,7 @@ class _CoverFlowState extends State<_CoverFlow> {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(28),
           child: Stack(fit: StackFit.expand, children: [
-            if (id != null)
-              Image(
-                image: PhotoLibrary.instance.image(id),
-                fit: BoxFit.cover,
-                alignment: Alignment(d.clamp(-1.0, 1.0) * 0.8, -0.2),
-              )
-            else
-              const ColoredBox(color: TC.surface2),
+            FestivalPhoto(f),
             const DecoratedBox(decoration: BoxDecoration(gradient: TC.fadeDown)),
             Positioned(
               left: 16,

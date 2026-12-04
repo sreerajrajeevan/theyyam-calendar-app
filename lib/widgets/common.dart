@@ -98,6 +98,9 @@ class FadeImage extends StatelessWidget {
 
 /// Photo for a festival (the website's poster if there is one, else a real
 /// Theyyam photograph), drifting with scroll.
+/// Festival artwork: the festival's own notice/poster when the admins have
+/// uploaded one, otherwise a plain designed card (never a Theyyam photo that
+/// may belong to some other temple).
 class FestivalPhoto extends StatelessWidget {
   final Festival festival;
   final double extent;
@@ -107,12 +110,45 @@ class FestivalPhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = AppScope.of(context).lang;
     final poster = festival.noticeUrl(lang);
-    final id = PhotoLibrary.instance.forFestival(festival);
-    final photo = id == null
-        ? const ColoredBox(color: TC.surface2)
-        : ParallaxPhoto(image: PhotoLibrary.instance.image(id), extent: extent);
-    if (poster != null) return FadeImage(poster, fallback: photo, alignment: const Alignment(0, -0.6));
-    return photo;
+    final art = FestivalPattern(festival);
+    if (poster != null) return FadeImage(poster, fallback: art, alignment: const Alignment(0, -0.6));
+    return art;
+  }
+}
+
+/// Deep-red gradient with a mandala, shade picked per temple.
+class FestivalPattern extends StatelessWidget {
+  final Festival festival;
+  const FestivalPattern(this.festival, {super.key});
+
+  static const _palettes = [
+    [Color(0xFF5A0F0B), Color(0xFF1C0606)],
+    [Color(0xFF6B2A08), Color(0xFF1E0A04)],
+    [Color(0xFF4A0D1F), Color(0xFF16050A)],
+    [Color(0xFF5C3A0A), Color(0xFF1A1004)],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final seed = festival.seed;
+    final p = _palettes[seed % _palettes.length];
+    final dx = (seed % 3 - 1) * 0.35;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: p),
+      ),
+      child: ClipRect(
+        child: Stack(fit: StackFit.expand, children: [
+          Align(
+            alignment: Alignment(0.9 + dx * 0.2, -0.7),
+            child: Opacity(
+              opacity: 0.28,
+              child: Mandala(size: 230, color: TC.gold, spin: false),
+            ),
+          ),
+        ]),
+      ),
+    );
   }
 }
 
@@ -174,7 +210,11 @@ class FestivalCard extends StatelessWidget {
   final Festival festival;
   final int index;
   final bool compact;
-  const FestivalCard(this.festival, {super.key, this.index = 0, this.compact = false});
+
+  /// When listing one calendar day: the badge shows that day and, for
+  /// multi-day festivals, which day of the festival it is.
+  final DateTime? day;
+  const FestivalCard(this.festival, {super.key, this.index = 0, this.compact = false, this.day});
 
   @override
   Widget build(BuildContext context) {
@@ -209,7 +249,7 @@ class FestivalCard extends StatelessWidget {
             child: Stack(fit: StackFit.expand, children: [
               Hero(tag: 'art-${f.id}', child: FestivalPhoto(f)),
               const DecoratedBox(decoration: BoxDecoration(gradient: TC.fadeDown)),
-              Positioned(left: 14, top: 14, child: _GlassDate(date: f.start, s: s)),
+              Positioned(left: 14, top: 14, child: _GlassDate(date: day ?? f.start, s: s)),
               Positioned(
                 right: 12,
                 top: 12,
@@ -243,6 +283,13 @@ class FestivalCard extends StatelessWidget {
                       ),
                     ),
                   ]),
+                  if (day != null && f.days > 1) ...[
+                    const SizedBox(height: 4),
+                    Text('${s.dayOf(f.dayNumber(day!), f.days)}  ·  ${s.range(f.start, f.end)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 12, color: TC.turmeric, fontWeight: FontWeight.w600)),
+                  ],
                   if (!compact && f.theyyams.isNotEmpty) ...[
                     const SizedBox(height: 4),
                     Text(f.theyyams.map((t) => t.name.of(lang)).join(' · '),

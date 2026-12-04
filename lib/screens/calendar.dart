@@ -48,7 +48,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final s = app.s;
     final lang = app.lang;
     final data = app.data;
-    final dayList = data?.on(_selected) ?? const <Festival>[];
+    // Festivals that begin on the chosen day first, then the ones continuing from earlier days.
+    final dayList = [...?data?.on(_selected)]
+      ..sort((a, b) {
+        final sa = DateUtils.isSameDay(a.start, _selected), sb = DateUtils.isSameDay(b.start, _selected);
+        if (sa != sb) return sa ? -1 : 1;
+        return b.start.compareTo(a.start);
+      });
     final yd = data?.yearDay(_selected);
 
     // Malayalam months spanning this Gregorian month.
@@ -165,7 +171,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           else
             SliverList.builder(
               itemCount: dayList.length,
-              itemBuilder: (_, i) => FestivalCard(dayList[i], index: i, compact: true, key: ValueKey('${_selected}_${dayList[i].id}')),
+              itemBuilder: (_, i) => FestivalCard(dayList[i], index: i, compact: true, day: _selected, key: ValueKey('${_selected}_${dayList[i].id}')),
             ),
           const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.only(top: 24), child: KolamBorder(height: 16))),
         ],

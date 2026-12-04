@@ -5,12 +5,10 @@ import '../app_state.dart';
 import '../data/models.dart';
 import '../data/schedule.dart';
 import '../i18n.dart';
-import '../photos.dart';
 import '../services/actions.dart';
 import '../services/notifications.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import '../widgets/depth_hero.dart';
 import '../widgets/notice_cover.dart';
 import 'theyyam_detail.dart';
 
@@ -53,20 +51,11 @@ class _FestivalDetailState extends State<FestivalDetail> {
     final sched = f.schedule(lang);
     final yd = app.data?.yearDay(f.start);
     final hasReminder = app.remindersFor(f).isNotEmpty;
-    final photoId = PhotoLibrary.instance.forFestival(f);
     final notice = f.noticeUrl(lang);
-    final h = MediaQuery.sizeOf(context).height * (notice != null ? 0.78 : 0.62);
-    final Widget photoHero = photoId == null
-        ? const ColoredBox(color: TC.surface2)
-        : DepthHero(
-            photoId: photoId,
-            controller: _scroll,
-            embers: 0.8,
-            front: Align(
-              alignment: Alignment.bottomLeft,
-              child: Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 12), child: CreditTag(photoId)),
-            ),
-          );
+    // The festival's own notice when there is one; otherwise a plain header
+    // (no Theyyam photo that may be from another temple).
+    final h = MediaQuery.sizeOf(context).height * (notice != null ? 0.78 : 0.34);
+    final Widget photoHero = FestivalPattern(f);
 
     return Scaffold(
       body: Stack(children: [
