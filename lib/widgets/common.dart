@@ -234,7 +234,7 @@ class FestivalCard extends StatelessWidget {
     } else if (diff > 1 && diff <= 7) {
       chip = s.inDays(diff);
     }
-    final h = compact ? 150.0 : 210.0;
+    final h = compact ? (day != null && festival.days > 1 ? 176.0 : 156.0) : 210.0;
     final d = (50 * (index % 8)).ms;
 
     return Padding(
