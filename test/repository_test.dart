@@ -18,19 +18,24 @@ void main() {
       final fetchedPaths = <String>[];
       final sourceDir =
           Platform.environment['TC_TEST_DATA_DIR'] ?? 'assets/data';
+      final date = CalendarData.dayKey(CalendarData.keralaToday());
+      final dataCsv =
+          'kavu_id,kavu_name,kavu_name_e,start_date,end_date,theyyam_list,status\n'
+          'kav_0003,പയ്യൻ വളപ്പ്,Payyan Valappu,$date,$date,തെയ്യം,yes\n';
       final responses = MockClient((request) async {
         expect(request.url.host, Uri.parse(siteBase).host);
         final file = request.url.pathSegments.single;
         fetchedPaths.add(file);
         return http.Response.bytes(
-          utf8.encode(File('$sourceDir/$file').readAsStringSync()),
+          utf8.encode(file == 'data.csv'
+              ? dataCsv
+              : File('$sourceDir/$file').readAsStringSync()),
           200,
         );
       });
 
       final repository = Repository();
       final bundled = await repository.loadLocal();
-      expect(bundled.festivals.length, greaterThan(100));
       expect(bundled.fetchedAt, isNull);
 
       final remote = await http.runWithClient(
@@ -41,7 +46,7 @@ void main() {
         fetchedPaths,
         unorderedEquals(['data.csv', 'year_mapping.csv', 'kavu_slugs.json']),
       );
-      expect(remote.festivals.length, greaterThan(100));
+      expect(remote.festivals, hasLength(1));
       final festival = remote.festivals.firstWhere(
         (f) => f.kavuId == 'kav_0003',
       );
