@@ -38,10 +38,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   S get s => S(lang);
 
   /// Today's date in Kerala, regardless of the phone's time zone.
-  DateTime get today {
-    final ist = DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30));
-    return DateTime(ist.year, ist.month, ist.day);
-  }
+  DateTime get today => CalendarData.keralaToday();
 
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();

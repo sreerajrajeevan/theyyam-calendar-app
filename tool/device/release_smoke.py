@@ -49,12 +49,17 @@ def tap_label(pred, name, tries=4, swipe=False):
                 sh(f'adb shell input tap {x} {y}')
                 return True
         if swipe:
-            sh('adb shell input swipe 540 1700 540 900 400')
+            sh(f'adb shell input swipe {W // 2} {int(H * 0.8)} {W // 2} {int(H * 0.4)} 400')
         time.sleep(2)
     say(f'NOT FOUND: {name}')
     return False
 
 
+m = re.search(r'(\d+)x(\d+)', sh('adb shell wm size'))
+W, H = (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
+sh('adb shell cmd statusbar collapse')  # the debug test run leaves the shade open
+sh('adb shell input keyevent KEYCODE_HOME')
+sh('adb shell settings put system screen_off_timeout 1800000')
 sh(f'adb shell pm grant {PKG} android.permission.POST_NOTIFICATIONS')
 sh('adb logcat -c')
 sh(f'adb shell monkey -p {PKG} -c android.intent.category.LAUNCHER 1')
@@ -66,9 +71,13 @@ shot('2-home')
 tap_label(lambda l, y: 'Search Theyyam' in l, 'search')
 time.sleep(2)
 sh('adb shell input text Muthappan')
-time.sleep(4)
+time.sleep(3)
+sh('adb shell input keyevent KEYCODE_ENTER')  # close the keyboard
+time.sleep(3)
 shot('3-search')
-ok = tap_label(lambda l, y: 'December' in l and y > 500, 'festival card')
+# an upcoming (not ongoing) festival, so the reminder times are still ahead
+ok = tap_label(lambda l, y: re.search(r'\bDEC\b|December', l, re.I) and 'Ongoing' not in l and y > 500,
+               'festival card', tries=6, swipe=True)
 time.sleep(5)
 shot('4-festival')
 ok = tap_label(lambda l, y: l.startswith('Remind Me'), 'Remind Me', tries=6, swipe=True) and ok
