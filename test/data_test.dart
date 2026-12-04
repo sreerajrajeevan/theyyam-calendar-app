@@ -91,6 +91,21 @@ void main() {
       expect(data.on(DateTime(2026, 12, 3)).map((f) => f.kavuId), ['n1']);
     });
 
+    test('festivals that are already over are left out', () {
+      final data = CalendarData.parse(
+        dataCsv: [
+          header,
+          'k1,കാവ്1,Kavu 1,2026-12-01,2026-12-02,ഗുളികൻ,Gulikan,yes,,', // over
+          'k2,കാവ്2,Kavu 2,2026-12-02,2026-12-04,ഗുളികൻ,Gulikan,yes,,', // ends today
+          'k3,കാവ്3,Kavu 3,2026-12-10,2026-12-11,ഗുളികൻ,Gulikan,yes,,', // upcoming
+        ].join('\n'),
+        yearCsv: 'date\n',
+        slugsJson: '{}',
+        from: DateTime(2026, 12, 4),
+      );
+      expect(data.festivals.map((f) => f.kavuId), ['k2', 'k3']);
+    });
+
     test('website data of 4 Dec 2026: same festivals per day as the website', () {
       final data = CalendarData.parse(
         dataCsv: File('test/fixtures/website_data_2026-12-04.csv').readAsStringSync(),

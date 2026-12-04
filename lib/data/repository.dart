@@ -53,11 +53,20 @@ class CalendarData {
     return '$siteBase/kavu_pages/$slug$suffix.html';
   }
 
+  /// Today's date in Kerala (IST), whatever the phone's time zone.
+  static DateTime keralaToday() {
+    final ist = DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30));
+    return DateTime(ist.year, ist.month, ist.day);
+  }
+
+  /// [from]: festivals that ended before this day are left out (the app shows
+  /// only ongoing and upcoming festivals). Null keeps every festival.
   static CalendarData parse({
     required String dataCsv,
     required String yearCsv,
     required String slugsJson,
     DateTime? fetchedAt,
+    DateTime? from,
   }) {
     final rows = parseCsvMaps(decodeCsvPayload(dataCsv));
     final festivals = <Festival>[];
@@ -82,6 +91,7 @@ class CalendarData {
       final start = dayList?.first ?? _parseDate(g('start_date'));
       final end = dayList?.last ?? _parseDate(g('end_date'));
       if (start == null || end == null) continue;
+      if (from != null && end.isBefore(from)) continue; // already over
 
       final ml = splitTheyyams(g('theyyam_list'));
       final en = splitTheyyams(g('theyyam_list_e'));
@@ -246,6 +256,7 @@ class Repository {
       yearCsv: year ?? await rootBundle.loadString('assets/data/year_mapping.csv'),
       slugsJson: slugs ?? await rootBundle.loadString('assets/data/kavu_slugs.json'),
       fetchedAt: at == null ? null : DateTime.fromMillisecondsSinceEpoch(at),
+      from: CalendarData.keralaToday(),
     );
   }
 
@@ -271,6 +282,7 @@ class Repository {
       yearCsv: results[1].isNotEmpty ? results[1] : (prefs.getString(_kYear) ?? await rootBundle.loadString('assets/data/year_mapping.csv')),
       slugsJson: results[2].isNotEmpty ? results[2] : (prefs.getString(_kSlugs) ?? await rootBundle.loadString('assets/data/kavu_slugs.json')),
       fetchedAt: now,
+      from: CalendarData.keralaToday(),
     );
     if (parsed.festivals.isEmpty) throw Exception('No festivals in data.csv');
     await prefs.setString(_kData, results[0]);

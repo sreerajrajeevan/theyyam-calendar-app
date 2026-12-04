@@ -33,6 +33,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   void _shift(int delta) {
+    final today = AppScope.read(context).today;
+    // No going back before the current month: past festivals are not shown.
+    if (delta < 0 && !_month.isAfter(DateTime(today.year, today.month))) return;
     setState(() {
       _dir = delta;
       _month = DateTime(_month.year, _month.month + delta);
@@ -86,7 +89,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   boxShadow: [BoxShadow(color: TC.red.withValues(alpha: 0.3), blurRadius: 14, offset: const Offset(0, 6))],
                 ),
                 child: Row(children: [
-                  IconButton(onPressed: () => _shift(-1), icon: const Icon(Icons.chevron_left_rounded, color: Colors.white, size: 28)),
+                  IconButton(
+                      onPressed: _month.isAfter(DateTime(app.today.year, app.today.month)) ? () => _shift(-1) : null,
+                      icon: Icon(Icons.chevron_left_rounded,
+                          color: _month.isAfter(DateTime(app.today.year, app.today.month)) ? Colors.white : Colors.white24, size: 28)),
                   Expanded(
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 250),
@@ -224,6 +230,15 @@ class _MonthGrid extends StatelessWidget {
     final yd = data?.yearDay(d);
     final isSel = DateUtils.isSameDay(d, selected);
     final isToday = DateUtils.isSameDay(d, today);
+    if (d.isBefore(today)) {
+      // Past day: shown for orientation only, no festivals, not selectable.
+      return SizedBox(
+        height: 58,
+        child: Center(
+          child: Text('$day', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: TC.muted.withValues(alpha: 0.35))),
+        ),
+      );
+    }
     return Pressable(
       onTap: () => onSelect(d),
       scale: 0.88,
