@@ -234,7 +234,7 @@ class FestivalCard extends StatelessWidget {
     } else if (diff > 1 && diff <= 7) {
       chip = s.inDays(diff);
     }
-    final h = compact ? (day != null && festival.days > 1 ? 176.0 : 156.0) : 210.0;
+    final h = compact ? (day != null && festival.days > 1 && festival.days <= 45 ? 176.0 : 156.0) : 210.0;
     final d = (50 * (index % 8)).ms;
 
     return Padding(
@@ -283,7 +283,7 @@ class FestivalCard extends StatelessWidget {
                       ),
                     ),
                   ]),
-                  if (day != null && f.days > 1) ...[
+                  if (day != null && f.days > 1 && f.days <= 45) ...[
                     const SizedBox(height: 4),
                     Text('${s.dayOf(f.dayNumber(day!), f.days)}  ·  ${s.range(f.start, f.end)}',
                         maxLines: 1,
