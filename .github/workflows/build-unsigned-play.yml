@@ -2,7 +2,7 @@ name: Android release QA
 
 on:
   push:
-    branches: [codex/theyyam-202-production]
+    branches: [main, codex/theyyam-202-production]
 
 permissions:
   contents: read

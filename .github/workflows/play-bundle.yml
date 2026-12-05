@@ -47,6 +47,7 @@ jobs:
           unset TC_KEYSTORE_BASE64
           export TC_KEY_PASSWORD="$TC_KEYSTORE_PASSWORD"
           flutter build appbundle --release --dart-define=TC_PLAY_BUILD=true \
+            --obfuscate --split-debug-info=build/symbols \
             --dart-define="TC_PRIVACY_POLICY_URL=$TC_PRIVACY_POLICY_URL"
       - name: Verify Play metadata, signature and 16 KB alignment
         env:
