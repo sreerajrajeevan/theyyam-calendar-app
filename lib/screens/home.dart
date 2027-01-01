@@ -12,6 +12,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/depth_hero.dart';
 import 'festival_detail.dart';
+import 'near_kavu.dart';
 import 'search.dart';
 import 'settings.dart';
 import 'shell.dart';
@@ -70,6 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
               SliverToBoxAdapter(
                 child: SizedBox(height: screenH * 0.86, child: _HeroCarousel(controller: _scroll, todayCount: todays.length)),
               ),
+              const SliverToBoxAdapter(child: NearKavuBlock()),
               if (todays.isNotEmpty) ...[
                 SliverToBoxAdapter(child: SectionHeader(s.happeningToday)),
                 SliverToBoxAdapter(child: _CoverFlow(todays)),

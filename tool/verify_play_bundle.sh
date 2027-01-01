@@ -32,9 +32,9 @@ if int(root.get(android + "versionCode", "0")) < int(minimum_version):
 sdk = root.find("uses-sdk")
 if sdk is None or int(sdk.get(android + "targetSdkVersion", "0")) < 36:
     sys.exit("The bundle must target Android API 36 or higher.")
+# Near Kavu reads the location only while it is open (foreground). Background
+# location would need a separate Play declaration, so it must never appear.
 location_permissions = {
-    "android.permission.ACCESS_COARSE_LOCATION",
-    "android.permission.ACCESS_FINE_LOCATION",
     "android.permission.ACCESS_BACKGROUND_LOCATION",
 }
 permissions = {
@@ -42,7 +42,7 @@ permissions = {
     if entry.tag.startswith("uses-permission")
 }
 if permissions & location_permissions:
-    sys.exit("The Play bundle requests unexpected location permissions.")
+    sys.exit("The Play bundle requests background location.")
 
 if any("AD_ID" in name or "AD_SERVICES" in name or "ADSERVICES" in name
        for name in permissions):

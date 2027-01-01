@@ -131,6 +131,9 @@ class CalendarData {
         contact: g('contact_no'),
         image: L3(ml: g('image_url'), en: g('image_url_en'), hi: g('image_url_hi')),
         onlyDays: dayList?.map(dayKey).toSet(),
+        lat: _coord(g('lat')),
+        lng: _coord(g('lng')),
+        geoType: g('geo_type').trim().toLowerCase(),
       ));
     }
     festivals.sort((a, b) {
@@ -184,6 +187,12 @@ class CalendarData {
       kavuSlugs: slugs,
       fetchedAt: fetchedAt,
     );
+  }
+
+  /// Website: `parseFloat(r.lat)`, and 0 / empty means "no position".
+  static double? _coord(String v) {
+    final d = double.tryParse(v.trim());
+    return d == null || d == 0 || d.isNaN ? null : d;
   }
 
   static bool _isYes(String v) => v.trim().toLowerCase() == 'yes';

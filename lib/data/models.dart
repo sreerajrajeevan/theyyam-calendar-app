@@ -93,7 +93,18 @@ class Festival {
     required this.contact,
     required this.image,
     this.onlyDays,
+    this.lat,
+    this.lng,
+    this.geoType = '',
   });
+
+  /// Kavu position from the website's lat / lng columns (Near Kavu).
+  final double? lat;
+  final double? lng;
+
+  /// 'exact', 'approx', 'check' or empty; 'approx' distances get a "≈".
+  final String geoType;
+  bool get hasPosition => lat != null && lng != null;
 
   /// For rows that list their days (Neeliyar Kottam / Parassini): the day keys
   /// (yyyy-mm-dd) the festival is on. Null means every day from start to end.
