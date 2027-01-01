@@ -511,6 +511,11 @@ class _LiveLines extends StatelessWidget {
   }
 }
 
+final _outline = OutlinedButton.styleFrom(
+  foregroundColor: const Color(0xFF81C784),
+  side: const BorderSide(color: Color(0xFF2E7D32), width: 1.5),
+);
+
 String _hm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 
 /// soon(): "Now: 7:30 PM Vellattam · Next: 11:00 PM Gulikan".
@@ -799,14 +804,15 @@ class _NearKavuDetailState extends State<NearKavuDetail> {
         Wrap(spacing: 10, runSpacing: 10, children: [
           FilledButton(
             onPressed: () => openUrl(_route),
-            style: FilledButton.styleFrom(backgroundColor: const Color(0xFF2E7D32)),
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFF2E7D32), foregroundColor: Colors.white),
             child: Text(nw(lang, 'map')),
           ),
           OutlinedButton(
             onPressed: () => openUrl(_route.contains('/maps/dir/') ? '$_route&travelmode=transit' : _route),
+            style: _outline,
             child: Text(nw(lang, 'bus')),
           ),
-          if (tel.isNotEmpty) OutlinedButton(onPressed: () => openUrl('tel:$tel'), child: Text(nw(lang, 'call'))),
+          if (tel.isNotEmpty) OutlinedButton(onPressed: () => openUrl('tel:$tel'), style: _outline, child: Text(nw(lang, 'call'))),
         ]),
       ]),
     );
